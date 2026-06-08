@@ -811,10 +811,10 @@
 
 <script>
 // ═══════════════════════════════════════
-// STATE
+// STATE — Sheets ist die einzige Datenquelle
 // ═══════════════════════════════════════
-let entries = JSON.parse(localStorage.getItem('meinbuch_entries') || '[]');
-let recurrings = JSON.parse(localStorage.getItem('meinbuch_recurrings') || '[]');
+let entries = [];          // wird beim Start aus Sheets geladen
+let recurrings = [];       // wird aus Sheets geladen (Tab "Wiederkehrend")
 let settings = JSON.parse(localStorage.getItem('meinbuch_settings') || '{}');
 let currentImageData = null;
 let activeMonth = 'all';
@@ -823,6 +823,7 @@ let manualType = 'ausgabe';
 let manualRecurringOn = false;
 let scanPaymentMode = 'bar';
 let manualPaymentMode = 'bar';
+let sheetsLoaded = false;
 
 // ═══════════════════════════════════════
 // INIT
@@ -835,22 +836,62 @@ function init() {
   document.getElementById('manualDatum').value = today();
   document.getElementById('recurringNextDate').value = nextMonth();
   updateConnectionStatus();
-  updateScanCount();
-  renderTable();
-  renderStats();
-  renderRecurringList();
-  checkDueRecurrings();
 
   const dz = document.getElementById('dropZone');
   dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragging'); });
   dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
   dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragging'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+  if (settings.sheetsUrl) {
+    loadFromSheets();
+  } else {
+    renderTable(); renderStats(); renderRecurringList(); updateScanCount();
+  }
 }
 
 function today() { return new Date().toISOString().split('T')[0]; }
 function nextMonth() {
   const d = new Date(); d.setMonth(d.getMonth() + 1);
   return d.toISOString().split('T')[0];
+}
+
+// ═══════════════════════════════════════
+// SHEETS LADEN
+// ═══════════════════════════════════════
+async function loadFromSheets() {
+  const url = settings.sheetsUrl;
+  if (!url) return;
+  showLoadingOverlay(true);
+  try {
+    const res = await fetch(url + '?action=getAll');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    entries = data.entries || [];
+    recurrings = data.recurrings || [];
+    sheetsLoaded = true;
+    renderTable();
+    renderStats();
+    renderRecurringList();
+    updateScanCount();
+    checkDueRecurrings();
+  } catch(e) {
+    showToast('Fehler beim Laden: ' + e.message, 'error');
+    renderTable(); renderStats(); renderRecurringList(); updateScanCount();
+  } finally {
+    showLoadingOverlay(false);
+  }
+}
+
+function showLoadingOverlay(on) {
+  let el = document.getElementById('loadingOverlay');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'loadingOverlay';
+    el.style.cssText = 'position:fixed;inset:0;background:rgba(245,240,232,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:500;font-family:"DM Serif Display",serif;font-size:1.1rem';
+    el.innerHTML = '<div style="width:50px;height:50px;border-radius:50%;border:3px solid #c4451a;animation:pulse 1s ease-in-out infinite"></div><div>Lade Daten aus Google Sheets…</div>';
+    document.body.appendChild(el);
+  }
+  el.style.display = on ? 'flex' : 'none';
 }
 
 // ═══════════════════════════════════════
@@ -862,23 +903,9 @@ function showTab(name) {
   document.getElementById('tab-' + name).classList.remove('hidden');
   const map = {scan:'tabScan',manuell:'tabManuell',wiederkehrend:'tabWiederkehrend',ausgaben:'tabAusgaben',auswertung:'tabAuswertung',einstellungen:'tabEinstellungen'};
   if (map[name]) document.getElementById(map[name]).classList.add('active');
-  if (name === 'ausgaben') renderTable();
+  if (name === 'ausgaben') { if (settings.sheetsUrl) loadFromSheets(); else renderTable(); }
   if (name === 'auswertung') renderStats();
   if (name === 'wiederkehrend') { renderRecurringList(); checkDueRecurrings(); }
-}
-
-// ═══════════════════════════════════════
-// MANUAL TYPE
-// ═══════════════════════════════════════
-function setManualType(type) {
-  manualType = type;
-  document.getElementById('typeAusgabeBtn').className = 'type-btn' + (type==='ausgabe' ? ' active-ausgabe' : '');
-  document.getElementById('typeEinkommenBtn').className = 'type-btn' + (type==='einkommen' ? ' active-einkommen' : '');
-  document.getElementById('manualKategorieWrap').style.display = type === 'ausgabe' ? '' : 'none';
-  document.getElementById('manualEinkommenKatWrap').style.display = type === 'einkommen' ? '' : 'none';
-  document.getElementById('manualHaendlerLabel').textContent = type === 'ausgabe' ? 'Händler / Beschreibung' : 'Quelle / Arbeitgeber';
-  document.getElementById('manualSaveBtn').className = 'btn-main ' + (type === 'ausgabe' ? 'btn-green' : 'btn-blue');
-  document.getElementById('manualSaveBtn').textContent = type === 'ausgabe' ? '✓ Ausgabe speichern' : '✓ Einkommen speichern';
 }
 
 // ═══════════════════════════════════════
@@ -898,6 +925,20 @@ function pmBadge(pm) {
   const cls = { bar:'pm-bar', debitkarte:'pm-debitkarte', kreditkarte:'pm-kreditkarte', ueberweisung:'pm-ueberweisung' };
   const label = map[pm] || pm || '—';
   return `<span class="pm-badge ${cls[pm]||'pm-bar'}">${label}</span>`;
+}
+
+// ═══════════════════════════════════════
+// MANUAL TYPE
+// ═══════════════════════════════════════
+function setManualType(type) {
+  manualType = type;
+  document.getElementById('typeAusgabeBtn').className = 'type-btn' + (type==='ausgabe' ? ' active-ausgabe' : '');
+  document.getElementById('typeEinkommenBtn').className = 'type-btn' + (type==='einkommen' ? ' active-einkommen' : '');
+  document.getElementById('manualKategorieWrap').style.display = type === 'ausgabe' ? '' : 'none';
+  document.getElementById('manualEinkommenKatWrap').style.display = type === 'einkommen' ? '' : 'none';
+  document.getElementById('manualHaendlerLabel').textContent = type === 'ausgabe' ? 'Händler / Beschreibung' : 'Quelle / Arbeitgeber';
+  document.getElementById('manualSaveBtn').className = 'btn-main ' + (type === 'ausgabe' ? 'btn-green' : 'btn-blue');
+  document.getElementById('manualSaveBtn').textContent = type === 'ausgabe' ? '✓ Ausgabe speichern' : '✓ Einkommen speichern';
 }
 
 // ═══════════════════════════════════════
@@ -933,7 +974,6 @@ async function saveManualEntry() {
     timestamp: new Date().toISOString()
   };
 
-  // If recurring, also save to recurring list
   if (manualRecurringOn) {
     const rec = {
       id: 'r' + Date.now(),
@@ -944,14 +984,13 @@ async function saveManualEntry() {
       active: true
     };
     recurrings.push(rec);
-    localStorage.setItem('meinbuch_recurrings', JSON.stringify(recurrings));
+    await sendToSheets({ action: 'saveRecurring', recurring: rec });
   }
 
   entries.unshift(entry);
-  localStorage.setItem('meinbuch_entries', JSON.stringify(entries));
-  updateScanCount();
-  await sendToSheets(entry);
+  await sendToSheets({ action: 'saveEntry', entry });
   resetManualForm();
+  renderTable(); renderStats(); updateScanCount();
   showToast('✓ ' + (manualType === 'einkommen' ? 'Einkommen' : 'Ausgabe') + ' gespeichert!', 'success');
   checkBudget();
 }
@@ -988,10 +1027,10 @@ function renderRecurringList() {
   `).join('') + '</div>';
 }
 
-function deleteRecurring(id) {
+async function deleteRecurring(id) {
   if (!confirm('Wiederkehrende Zahlung löschen?')) return;
   recurrings = recurrings.filter(r => r.id !== id);
-  localStorage.setItem('meinbuch_recurrings', JSON.stringify(recurrings));
+  await sendToSheets({ action: 'deleteRecurring', id });
   renderRecurringList();
 }
 
@@ -1007,11 +1046,11 @@ function checkDueRecurrings() {
   }
 }
 
-function applyDueRecurrings() {
+async function applyDueRecurrings() {
   const todayStr = today();
   const due = recurrings.filter(r => r.active && r.nextDate && r.nextDate <= todayStr);
   if (!due.length) { showToast('Keine fälligen Zahlungen', ''); return; }
-  due.forEach(r => {
+  for (const r of due) {
     const entry = {
       id: Date.now() + Math.random(),
       type: r.type,
@@ -1019,25 +1058,22 @@ function applyDueRecurrings() {
       betrag: r.betrag,
       datum: todayStr,
       kategorie: r.kategorie,
-      notiz: r.notiz + ' (automatisch)',
+      notiz: (r.notiz ? r.notiz + ' ' : '') + '(automatisch)',
       recurring: true,
       timestamp: new Date().toISOString()
     };
     entries.unshift(entry);
-    sendToSheets(entry);
-    // Advance next date
+    await sendToSheets({ action: 'saveEntry', entry });
     const next = new Date(r.nextDate);
     if (r.interval === 'wöchentlich') next.setDate(next.getDate() + 7);
     else if (r.interval === 'monatlich') next.setMonth(next.getMonth() + 1);
     else if (r.interval === 'quartalsweise') next.setMonth(next.getMonth() + 3);
     else if (r.interval === 'jährlich') next.setFullYear(next.getFullYear() + 1);
     r.nextDate = next.toISOString().split('T')[0];
-  });
-  localStorage.setItem('meinbuch_entries', JSON.stringify(entries));
-  localStorage.setItem('meinbuch_recurrings', JSON.stringify(recurrings));
-  updateScanCount();
-  renderRecurringList();
-  checkDueRecurrings();
+    await sendToSheets({ action: 'updateRecurring', recurring: r });
+  }
+  renderTable(); renderStats(); renderRecurringList();
+  updateScanCount(); checkDueRecurrings();
   showToast(`✓ ${due.length} Zahlung(en) eingetragen`, 'success');
 }
 
@@ -1112,10 +1148,9 @@ async function saveEntry() {
     timestamp: new Date().toISOString()
   };
   entries.unshift(entry);
-  localStorage.setItem('meinbuch_entries', JSON.stringify(entries));
-  updateScanCount();
-  await sendToSheets(entry);
+  await sendToSheets({ action: 'saveEntry', entry });
   resetScan();
+  renderTable(); renderStats(); updateScanCount();
   checkBudget();
 }
 
@@ -1129,20 +1164,19 @@ function resetScan() {
 }
 
 // ═══════════════════════════════════════
-// SHEETS
+// SHEETS SCHREIBEN
 // ═══════════════════════════════════════
-async function sendToSheets(entry) {
+async function sendToSheets(payload) {
   const sheetsUrl = settings.sheetsUrl;
   if (!sheetsUrl) return;
   try {
     await fetch(sheetsUrl, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(entry)
+      body: JSON.stringify(payload)
     });
-    showToast('✓ In Google Sheets gespeichert!', 'success');
   } catch(e) {
-    showToast('Lokal gespeichert. Sheets-Übertragung fehlgeschlagen.', 'error');
+    showToast('Sheets-Übertragung fehlgeschlagen: ' + e.message, 'error');
   }
 }
 
@@ -1197,10 +1231,7 @@ function renderTable() {
 function setMonth(m) { activeMonth = m; renderTable(); }
 function setFilter(f) {
   activeFilter = f;
-  ['ftAll','ftAusgabe','ftEinkommen'].forEach(id => {
-    const el = document.getElementById(id);
-    el.className = 'filter-tab';
-  });
+  ['ftAll','ftAusgabe','ftEinkommen'].forEach(id => { document.getElementById(id).className = 'filter-tab'; });
   const map = {all:'ftAll',ausgabe:'ftAusgabe',einkommen:'ftEinkommen'};
   if (map[f]) document.getElementById(map[f]).className = 'filter-tab active-' + f;
   renderTable();
@@ -1210,10 +1241,10 @@ function formatMonth(m) {
   const [y,mo] = m.split('-');
   return ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][parseInt(mo)-1] + ' ' + y;
 }
-function deleteEntry(id) {
+async function deleteEntry(id) {
   if (!confirm('Eintrag löschen?')) return;
   entries = entries.filter(e => e.id !== id);
-  localStorage.setItem('meinbuch_entries', JSON.stringify(entries));
+  await sendToSheets({ action: 'deleteEntry', id });
   renderTable(); updateScanCount();
 }
 
@@ -1233,7 +1264,6 @@ function renderStats() {
   const netto = totalIncome - totalExpense;
   const curr = settings.currency || '€';
 
-  // Recurring monthly total
   const monthlyRecurring = recurrings.filter(r => r.active);
   const recTotal = monthlyRecurring.reduce((s,r) => {
     const m = {monatlich:1,wöchentlich:4.33,quartalsweise:1/3,jährlich:1/12};
@@ -1251,7 +1281,6 @@ function renderStats() {
   document.getElementById('statRecurring').textContent = `${curr} ${recTotal.toFixed(0)}`;
   document.getElementById('statRecurringCount').textContent = `${monthlyRecurring.length} aktiv`;
 
-  // Balance bar
   const total = totalExpense + totalIncome;
   const pct = total > 0 ? (totalExpense / total * 100) : 0;
   document.getElementById('balanceFill').style.width = pct + '%';
@@ -1260,7 +1289,6 @@ function renderStats() {
   balVal.textContent = `${netto >= 0 ? '+' : ''}${curr} ${netto.toFixed(2)}`;
   balVal.style.color = netto >= 0 ? 'var(--green)' : 'var(--accent)';
 
-  // Category bars — expenses
   const cats = {};
   expenses.forEach(e => { cats[e.kategorie] = (cats[e.kategorie]||0) + (e.betrag||0); });
   const maxCat = Math.max(...Object.values(cats), 1);
@@ -1272,7 +1300,6 @@ function renderStats() {
       <div class="cat-bar-amount">${curr} ${amt.toFixed(0)}</div>
     </div>`).join('') || '<div style="color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:1rem 0">Keine Ausgaben diesen Monat</div>';
 
-  // Income bars
   const incCats = {};
   incomes.forEach(e => { incCats[e.kategorie] = (incCats[e.kategorie]||0) + (e.betrag||0); });
   const maxInc = Math.max(...Object.values(incCats), 1);
@@ -1309,8 +1336,12 @@ async function testSheets() {
   const url = document.getElementById('sheetsUrl').value;
   if (!url) { showToast('Bitte Web-App URL eingeben', 'error'); return; }
   try {
-    await fetch(url, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'application/json'}, body: JSON.stringify({type:'ausgabe',datum:'TEST',haendler:'MeinBuch Test',kategorie:'Sonstiges',betrag:0,notiz:'Verbindungstest'}) });
-    showToast('✓ Verbindung erfolgreich! Prüfe dein Sheets.', 'success');
+    const res = await fetch(url + '?action=getAll');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    showToast(`✓ Verbunden! ${(data.entries||[]).length} Einträge gefunden.`, 'success');
+    saveSettings();
+    loadFromSheets();
   } catch(e) { showToast('Fehler: ' + e.message, 'error'); }
 }
 function showScript() { document.getElementById('scriptCode').classList.toggle('hidden'); }
@@ -1345,7 +1376,7 @@ function showToast(msg, type='') {
   toastTimer = setTimeout(() => t.className = 'toast', 3500);
 }
 
-init();
+
 </script>
 </body>
 </html>
