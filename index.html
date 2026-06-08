@@ -944,6 +944,26 @@ function toggleManualRecurring() {
 }
 
 // ═══════════════════════════════════════
+// SANITIZE — schützt gegen falsche Datentypen aus Sheets
+// ═══════════════════════════════════════
+function sanitizeEntries(raw) {
+  return raw.map(e => ({
+    ...e,
+    id:             e.id ?? Date.now(),
+    type:           String(e.type || 'ausgabe'),
+    person:         String(e.person || 'patrick'),
+    konto:          String(e.konto || 'giro-patrick'),
+    datum:          String(e.datum || ''),
+    haendler:       String(e.haendler || ''),
+    kategorie:      String(e.kategorie || 'Sonstiges'),
+    zahlungsmittel: String(e.zahlungsmittel || 'bar'),
+    betrag:         parseFloat(e.betrag) || 0,
+    notiz:          String(e.notiz || ''),
+    recurring:      Boolean(e.recurring)
+  }));
+}
+
+// ═══════════════════════════════════════
 // SHEETS LADEN
 // ═══════════════════════════════════════
 async function loadFromSheets() {
@@ -954,7 +974,7 @@ async function loadFromSheets() {
     const res = await fetch(url + '?action=getAll');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    entries = data.entries || [];
+    entries = sanitizeEntries(data.entries || []);
     recurrings = data.recurrings || [];
     renderTable(); renderStats(); renderRecurringList(); updateScanCount(); checkDueRecurrings();
   } catch(e) {
@@ -1247,7 +1267,7 @@ function renderTable() {
       <td>${kontoBadge(e.konto)}</td>
       <td>${e.datum||'—'}</td>
       <td><strong>${e.haendler}</strong></td>
-      <td><span class="tag tag-${(e.kategorie||'sonstiges').toLowerCase().replace(/ /g,'-')}">${e.kategorie}</span></td>
+      <td><span class="tag tag-${String(e.kategorie||'sonstiges').toLowerCase().replace(/ /g,'-')}">${e.kategorie||'—'}</span></td>
       <td>${!isIncome?pmBadge(e.zahlungsmittel):'—'}</td>
       <td style="color:#999">${e.notiz||''}</td>
       <td class="${amtClass}">${amtSign}${curr} ${(e.betrag||0).toFixed(2)}</td>
