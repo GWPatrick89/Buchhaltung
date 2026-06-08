@@ -6,428 +6,393 @@
 <title>MeinBuch — Private Buchhaltung</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1a1a1a;
-    --paper: #f5f0e8;
-    --cream: #ede8dc;
-    --line: #d4cfc3;
-    --accent: #c4451a;
-    --accent-soft: #f0ddd7;
-    --green: #2d6a4f;
-    --green-soft: #d8eee4;
-    --gold: #b8860b;
-    --gold-soft: #f5ecd0;
-    --blue: #1a3a5c;
-    --blue-soft: #dde8f5;
-    --shadow: rgba(26,26,26,0.08);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, var(--line) 27px, var(--line) 28px);
-    background-attachment: fixed;
-  }
-  header {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; letter-spacing: -0.02em; }
-  .logo span { color: var(--accent); font-style: italic; }
-  .header-actions { display: flex; gap: 0.75rem; align-items: center; }
-  .btn-sm {
-    font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 500;
-    padding: 0.35rem 0.85rem; border-radius: 2px; border: 1px solid var(--line);
-    cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em;
-    transition: all 0.15s; background: transparent; color: var(--paper);
-  }
-  .btn-sm.primary { background: var(--accent); border-color: var(--accent); }
-  .btn-sm:hover { opacity: 0.8; }
-  .tabs {
-    background: var(--cream);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    padding: 0 2rem;
-    overflow-x: auto;
-  }
-  .tab {
-    font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    padding: 0.85rem 1.1rem; border: none; background: none;
-    cursor: pointer; color: #888; border-bottom: 2px solid transparent;
-    transition: all 0.15s; white-space: nowrap;
-  }
-  .tab.active { color: var(--ink); border-bottom-color: var(--accent); }
-  .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
-  .setup-card {
-    background: white; border: 1px solid var(--line); border-radius: 3px;
-    padding: 1.5rem 2rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px var(--shadow);
-  }
-  .setup-title {
-    font-family: 'DM Serif Display', serif; font-size: 1.1rem;
-    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
-  }
-  .setup-title .step-num {
-    font-family: 'DM Mono', monospace; font-size: 0.7rem;
-    background: var(--ink); color: var(--paper); width: 22px; height: 22px;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .input-row { display: flex; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
-  .field { flex: 1; min-width: 180px; }
-  .field label {
-    display: block; font-family: 'DM Mono', monospace; font-size: 0.68rem;
-    font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em;
-    color: #888; margin-bottom: 0.35rem;
-  }
-  .field input, .field select, .field textarea {
-    width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--line);
-    border-radius: 2px; background: var(--paper); font-family: 'DM Mono', monospace;
-    font-size: 0.8rem; color: var(--ink); outline: none; transition: border-color 0.15s;
-  }
-  .field input:focus, .field select:focus { border-color: var(--accent); }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; margin-right: 0.5rem; }
-  .status-dot.green { background: var(--green); }
-  .status-dot.red { background: var(--accent); }
-  .status-text { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #888; }
+:root {
+  --ink:#1a1a1a; --paper:#f5f0e8; --cream:#ede8dc; --line:#d4cfc3;
+  --accent:#c4451a; --accent-soft:#f0ddd7;
+  --green:#2d6a4f; --green-soft:#d8eee4;
+  --gold:#b8860b; --gold-soft:#f5ecd0;
+  --blue:#1a3a5c; --blue-soft:#dde8f5;
+  --purple:#6a3a8c; --purple-soft:#ede0f5;
+  --patrick:#1a3a5c; --patrick-soft:#dde8f5;
+  --nina:#8c3a6a; --nina-soft:#f5e0ee;
+  --haushalt:#2d6a4f; --haushalt-soft:#d8eee4;
+  --sparkonto:#b8860b; --sparkonto-soft:#f5ecd0;
+  --shadow:rgba(26,26,26,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,var(--line) 27px,var(--line) 28px);
+  background-attachment:fixed;}
 
-  /* MODE SWITCHER */
-  .mode-switcher {
-    display: flex; gap: 0; margin-bottom: 1.5rem;
-    border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: white;
-  }
-  .mode-btn {
-    flex: 1; padding: 0.7rem 1rem; border: none; background: white; cursor: pointer;
-    font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.08em; color: #888; transition: all 0.15s;
-    border-right: 1px solid var(--line);
-  }
-  .mode-btn:last-child { border-right: none; }
-  .mode-btn.active { background: var(--ink); color: var(--paper); }
+/* HEADER */
+header{background:var(--ink);color:var(--paper);padding:0 1.5rem;display:flex;align-items:center;
+  justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;gap:1rem;}
+.logo{font-family:'DM Serif Display',serif;font-size:1.4rem;letter-spacing:-0.02em;flex-shrink:0;}
+.logo span{color:var(--accent);font-style:italic;}
 
-  /* SCAN SECTION */
-  .scan-area {
-    border: 2px dashed var(--line); border-radius: 3px; background: white;
-    padding: 2.5rem; text-align: center; cursor: pointer; transition: all 0.2s;
-    position: relative; overflow: hidden;
-  }
-  .scan-area:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .scan-area.dragging { border-color: var(--accent); background: var(--accent-soft); }
-  .scan-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-  .scan-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
-  .scan-label { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.35rem; }
-  .scan-sub { font-size: 0.8rem; color: #888; font-family: 'DM Mono', monospace; }
-  .scan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
-  @media (max-width: 700px) { .scan-grid { grid-template-columns: 1fr; } }
-  .preview-box {
-    background: white; border: 1px solid var(--line); border-radius: 3px;
-    overflow: hidden; min-height: 200px; display: flex; align-items: center; justify-content: center;
-  }
-  .preview-box img { width: 100%; height: 100%; object-fit: contain; max-height: 320px; }
-  .result-box { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 1.25rem; }
-  .result-title {
-    font-family: 'DM Mono', monospace; font-size: 0.68rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin-bottom: 1rem;
-  }
-  .result-field { margin-bottom: 0.85rem; }
-  .result-field label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase;
-    letter-spacing: 0.08em; color: #aaa; display: block; margin-bottom: 0.25rem;
-  }
-  .result-field input, .result-field select {
-    width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 2px;
-    background: var(--paper); font-family: 'DM Mono', monospace; font-size: 0.82rem;
-    color: var(--ink); outline: none; font-weight: 500;
-  }
-  .result-field input:focus, .result-field select:focus { border-color: var(--green); }
-  .amount-large { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--ink); letter-spacing: -0.02em; }
-  .action-row { display: flex; gap: 0.75rem; margin-top: 1rem; }
-  .btn-main {
-    flex: 1; padding: 0.7rem 1rem; border: none; border-radius: 2px; cursor: pointer;
-    font-family: 'DM Mono', monospace; font-size: 0.75rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.08em; transition: all 0.15s;
-  }
-  .btn-green { background: var(--green); color: white; }
-  .btn-green:hover { background: #1e4d38; }
-  .btn-blue { background: var(--blue); color: white; }
-  .btn-blue:hover { background: #122840; }
-  .btn-gold { background: var(--gold); color: white; }
-  .btn-gold:hover { background: #8a6408; }
-  .btn-outline { background: white; color: var(--ink); border: 1px solid var(--line); }
-  .btn-outline:hover { background: var(--cream); }
-  .btn-accent { background: var(--accent); color: white; }
-  .btn-accent:hover { background: #a33a15; }
+/* PERSON SWITCHER in header */
+.person-switcher{display:flex;gap:0;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,0.2);}
+.person-btn{
+  padding:0.35rem 1rem;border:none;background:transparent;color:rgba(255,255,255,0.6);
+  cursor:pointer;font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.08em;transition:all 0.15s;white-space:nowrap;
+  border-right:1px solid rgba(255,255,255,0.15);
+}
+.person-btn:last-child{border-right:none;}
+.person-btn.active-patrick{background:var(--patrick);color:white;}
+.person-btn.active-nina{background:var(--nina);color:white;}
+.person-btn.active-haushalt{background:var(--haushalt);color:white;}
+.person-btn.active-alle{background:rgba(255,255,255,0.15);color:white;}
 
-  /* MANUAL ENTRY FORM */
-  .manual-form {
-    background: white; border: 1px solid var(--line); border-radius: 3px;
-    padding: 1.5rem; box-shadow: 0 2px 8px var(--shadow);
-  }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
-  .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
-  @media (max-width: 700px) { .form-row.three { grid-template-columns: 1fr 1fr; } }
-  .form-field { display: flex; flex-direction: column; gap: 0.3rem; }
-  .form-field label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase;
-    letter-spacing: 0.1em; color: #888; font-weight: 500;
-  }
-  .form-field input, .form-field select {
-    padding: 0.55rem 0.75rem; border: 1px solid var(--line); border-radius: 2px;
-    background: var(--paper); font-family: 'DM Mono', monospace; font-size: 0.82rem;
-    color: var(--ink); outline: none; transition: border-color 0.15s;
-  }
-  .form-field input:focus, .form-field select:focus { border-color: var(--accent); }
-  .form-field.full { grid-column: 1 / -1; }
+.header-right{display:flex;gap:0.75rem;align-items:center;flex-shrink:0;}
+.btn-sm{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:500;
+  padding:0.35rem 0.85rem;border-radius:2px;border:1px solid var(--line);
+  cursor:pointer;text-transform:uppercase;letter-spacing:0.08em;
+  transition:all 0.15s;background:transparent;color:var(--paper);}
+.btn-sm:hover{opacity:0.8;}
 
-  /* TYPE TOGGLE */
-  .type-toggle { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
-  .type-btn {
-    flex: 1; padding: 0.5rem; border: none; background: white; cursor: pointer;
-    font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.06em; color: #888; transition: all 0.15s;
-    border-right: 1px solid var(--line);
-  }
-  .type-btn:last-child { border-right: none; }
-  .type-btn.active-ausgabe { background: var(--accent); color: white; }
-  .type-btn.active-einkommen { background: var(--green); color: white; }
+/* PERSON BADGE */
+.person-badge{
+  display:inline-flex;align-items:center;gap:0.25rem;
+  font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:500;
+  padding:0.1rem 0.5rem;border-radius:10px;white-space:nowrap;
+}
+.pb-patrick{background:var(--patrick-soft);color:var(--patrick);}
+.pb-nina{background:var(--nina-soft);color:var(--nina);}
+.pb-haushalt{background:var(--haushalt-soft);color:var(--haushalt);}
+.pb-alle{background:var(--cream);color:#888;}
 
-  /* RECURRING SECTION */
-  .recurring-toggle {
-    display: flex; align-items: center; gap: 0.75rem;
-    margin-bottom: 1rem; padding: 0.75rem 1rem;
-    background: var(--blue-soft); border: 1px solid #c0d5ea; border-radius: 2px;
-    cursor: pointer;
-  }
-  .toggle-switch {
-    width: 36px; height: 20px; border-radius: 10px; background: #ccc;
-    position: relative; transition: background 0.2s; flex-shrink: 0; cursor: pointer;
-  }
-  .toggle-switch.on { background: var(--blue); }
-  .toggle-switch::after {
-    content: ''; position: absolute; top: 3px; left: 3px;
-    width: 14px; height: 14px; border-radius: 50%;
-    background: white; transition: transform 0.2s;
-  }
-  .toggle-switch.on::after { transform: translateX(16px); }
-  .recurring-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
-  .recurring-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+/* KONTO BADGE */
+.konto-badge{
+  display:inline-flex;align-items:center;gap:0.2rem;
+  font-family:'DM Mono',monospace;font-size:0.6rem;font-weight:500;
+  padding:0.1rem 0.4rem;border-radius:10px;white-space:nowrap;
+}
+.kb-giro-patrick{background:var(--patrick-soft);color:var(--patrick);}
+.kb-kk-amazon{background:#fff3d0;color:#8a5500;}
+.kb-kk-cardcomplete{background:var(--blue-soft);color:var(--blue);}
+.kb-giro-nina{background:var(--nina-soft);color:var(--nina);}
+.kb-sparkonto{background:var(--sparkonto-soft);color:var(--sparkonto);}
+.kb-haushalt{background:var(--haushalt-soft);color:var(--haushalt);}
 
-  /* INCOME FORM */
-  .income-form {
-    background: white; border: 1px solid var(--line); border-radius: 3px;
-    padding: 1.5rem; box-shadow: 0 2px 8px var(--shadow); border-left: 4px solid var(--green);
-  }
+/* TABS */
+.tabs{background:var(--cream);border-bottom:1px solid var(--line);display:flex;padding:0 2rem;overflow-x:auto;}
+.tab{font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:0.1em;padding:0.85rem 1.1rem;border:none;background:none;cursor:pointer;
+  color:#888;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;}
+.tab.active{color:var(--ink);border-bottom-color:var(--accent);}
 
-  /* SPINNER */
-  .spinner {
-    display: inline-block; width: 16px; height: 16px;
-    border: 2px solid rgba(255,255,255,0.3); border-top-color: white;
-    border-radius: 50%; animation: spin 0.7s linear infinite;
-    margin-right: 0.5rem; vertical-align: middle;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
+/* PERSON CONTEXT BAR */
+.context-bar{
+  padding:0.6rem 2rem;font-family:'DM Mono',monospace;font-size:0.72rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.context-bar.ctx-patrick{background:var(--patrick-soft);color:var(--patrick);border-bottom:1px solid #b8cce0;}
+.context-bar.ctx-nina{background:var(--nina-soft);color:var(--nina);border-bottom:1px solid #e0b8ce;}
+.context-bar.ctx-haushalt{background:var(--haushalt-soft);color:var(--haushalt);border-bottom:1px solid #b8d8c8;}
+.context-bar.ctx-alle{background:var(--cream);color:#888;border-bottom:1px solid var(--line);}
 
-  /* TOAST */
-  .toast {
-    position: fixed; bottom: 2rem; right: 2rem;
-    background: var(--ink); color: var(--paper);
-    padding: 0.75rem 1.25rem; border-radius: 3px;
-    font-family: 'DM Mono', monospace; font-size: 0.78rem;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-    transform: translateY(100px); opacity: 0; transition: all 0.3s;
-    z-index: 999; max-width: 320px;
-  }
-  .toast.show { transform: translateY(0); opacity: 1; }
-  .toast.success { background: var(--green); }
-  .toast.error { background: var(--accent); }
+/* CONTAINER */
+.container{max-width:1100px;margin:0 auto;padding:2rem;}
 
-  /* TABLE */
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; font-size: 0.82rem; }
-  thead { background: var(--ink); color: var(--paper); }
-  thead th { padding: 0.65rem 1rem; text-align: left; font-family: 'DM Mono', monospace; font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
-  tbody tr { border-bottom: 1px solid var(--line); transition: background 0.1s; }
-  tbody tr:hover { background: var(--cream); }
-  tbody tr.row-income { border-left: 3px solid var(--green); }
-  tbody tr.row-recurring { border-left: 3px solid var(--blue); }
-  tbody td { padding: 0.65rem 1rem; font-family: 'DM Mono', monospace; font-size: 0.78rem; }
-  .td-amount-out { font-weight: 500; color: var(--accent); }
-  .td-amount-in { font-weight: 500; color: var(--green); }
-  .tag {
-    display: inline-block; padding: 0.15rem 0.5rem; border-radius: 2px;
-    font-size: 0.65rem; font-family: 'DM Mono', monospace; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.06em;
-  }
-  .tag-lebensmittel { background: var(--green-soft); color: var(--green); }
-  .tag-transport { background: var(--gold-soft); color: var(--gold); }
-  .tag-wohnen { background: #e8e0f0; color: #6a3a8c; }
-  .tag-sonstiges { background: var(--cream); color: #888; }
-  .tag-gesundheit { background: #ddf0f5; color: #1a6a7a; }
-  .tag-freizeit { background: var(--accent-soft); color: var(--accent); }
-  .tag-restaurant { background: #fff3d0; color: #9a6600; }
-  .tag-technik { background: #e0e8ff; color: #2a3a9a; }
-  .tag-einkommen { background: var(--green-soft); color: var(--green); }
-  .tag-mieteinnahmen { background: #e0e8ff; color: #2a3a9a; }
-  .tag-nebenverdienst { background: var(--gold-soft); color: var(--gold); }
-  .tag-kapital { background: #ddf0f5; color: #1a6a7a; }
-  .tag-sonstige-einnahmen { background: var(--cream); color: #888; }
-  .tag-icon { font-size: 0.7rem; }
+/* CARDS */
+.setup-card{background:white;border:1px solid var(--line);border-radius:3px;
+  padding:1.5rem 2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);}
+.setup-title{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;}
+.setup-title .step-num{font-family:'DM Mono',monospace;font-size:0.7rem;background:var(--ink);
+  color:var(--paper);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;}
 
-  /* STATS */
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-  .stat-card { background: white; border: 1px solid var(--line); border-radius: 3px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 4px var(--shadow); }
-  .stat-card.green-card { border-left: 4px solid var(--green); }
-  .stat-card.red-card { border-left: 4px solid var(--accent); }
-  .stat-card.blue-card { border-left: 4px solid var(--blue); }
-  .stat-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin-bottom: 0.4rem; }
-  .stat-value { font-family: 'DM Serif Display', serif; font-size: 1.8rem; letter-spacing: -0.02em; line-height: 1; }
-  .stat-value.income { color: var(--green); }
-  .stat-value.expense { color: var(--accent); }
-  .stat-value.positive { color: var(--green); }
-  .stat-value.negative { color: var(--accent); }
-  .stat-sub { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #aaa; margin-top: 0.3rem; }
+/* FORM FIELDS */
+.input-row{display:flex;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;}
+.field{flex:1;min-width:180px;}
+.field label,.form-field label{display:block;font-family:'DM Mono',monospace;font-size:0.68rem;
+  font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:#888;margin-bottom:0.35rem;}
+.field input,.field select,.form-field input,.form-field select{
+  width:100%;padding:0.55rem 0.75rem;border:1px solid var(--line);border-radius:2px;
+  background:var(--paper);font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--ink);
+  outline:none;transition:border-color 0.15s;}
+.field input:focus,.field select:focus,.form-field input:focus,.form-field select:focus{border-color:var(--accent);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-row.three{grid-template-columns:1fr 1fr 1fr;}
+.form-row.four{grid-template-columns:1fr 1fr 1fr 1fr;}
+@media(max-width:700px){.form-row,.form-row.three,.form-row.four{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.form-row,.form-row.three,.form-row.four{grid-template-columns:1fr;}}
+.form-field{display:flex;flex-direction:column;gap:0.3rem;}
+.form-field.full{grid-column:1/-1;}
 
-  /* CHART BARS */
-  .cat-bars { display: flex; flex-direction: column; gap: 0.6rem; }
-  .cat-bar-row { display: flex; align-items: center; gap: 0.75rem; }
-  .cat-bar-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; width: 120px; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.06em; }
-  .cat-bar-track { flex: 1; height: 8px; background: var(--cream); border-radius: 2px; overflow: hidden; }
-  .cat-bar-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
-  .cat-bar-amount { font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500; width: 70px; text-align: right; }
+/* STATUS */
+.status-dot{width:8px;height:8px;border-radius:50%;background:#ccc;display:inline-block;margin-right:0.5rem;}
+.status-dot.green{background:var(--green);}
+.status-dot.red{background:var(--accent);}
+.status-text{font-family:'DM Mono',monospace;font-size:0.72rem;color:#888;}
 
-  /* SECTION */
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }
-  .section-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; letter-spacing: -0.01em; }
-  .section-meta { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #aaa; }
-  .sub-title { font-family: 'DM Serif Display', serif; font-size: 1rem; margin-bottom: 0.75rem; color: var(--ink); }
+/* SCAN */
+.scan-area{border:2px dashed var(--line);border-radius:3px;background:white;
+  padding:2.5rem;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.scan-area:hover,.scan-area.dragging{border-color:var(--accent);background:var(--accent-soft);}
+.scan-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.scan-icon{font-size:2.5rem;margin-bottom:0.75rem;}
+.scan-label{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ink);margin-bottom:0.35rem;}
+.scan-sub{font-size:0.8rem;color:#888;font-family:'DM Mono',monospace;}
+.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;}
+@media(max-width:700px){.scan-grid{grid-template-columns:1fr;}}
+.preview-box{background:white;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+  min-height:200px;display:flex;align-items:center;justify-content:center;}
+.preview-box img{width:100%;height:100%;object-fit:contain;max-height:320px;}
+.result-box{background:white;border:1px solid var(--line);border-radius:3px;padding:1.25rem;}
+.result-title{font-family:'DM Mono',monospace;font-size:0.68rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:0.1em;color:#888;margin-bottom:1rem;}
+.result-field{margin-bottom:0.85rem;}
+.result-field label{font-family:'DM Mono',monospace;font-size:0.65rem;text-transform:uppercase;
+  letter-spacing:0.08em;color:#aaa;display:block;margin-bottom:0.25rem;}
+.result-field input,.result-field select{width:100%;padding:0.5rem 0.65rem;border:1px solid var(--line);
+  border-radius:2px;background:var(--paper);font-family:'DM Mono',monospace;font-size:0.82rem;
+  color:var(--ink);outline:none;font-weight:500;}
+.amount-large{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);letter-spacing:-0.02em;}
 
-  /* INFO BOX */
-  .info-box { background: var(--gold-soft); border: 1px solid #e8d090; border-radius: 3px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
-  .info-box-title { font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.5rem; }
-  .info-box p { font-size: 0.82rem; color: #5a4500; line-height: 1.5; }
-  .info-box code { font-family: 'DM Mono', monospace; background: rgba(0,0,0,0.07); padding: 0.1rem 0.3rem; border-radius: 2px; font-size: 0.75rem; }
+/* BUTTONS */
+.action-row{display:flex;gap:0.75rem;margin-top:1rem;}
+.btn-main{flex:1;padding:0.7rem 1rem;border:none;border-radius:2px;cursor:pointer;
+  font-family:'DM Mono',monospace;font-size:0.75rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:0.08em;transition:all 0.15s;}
+.btn-green{background:var(--green);color:white;} .btn-green:hover{background:#1e4d38;}
+.btn-blue{background:var(--blue);color:white;} .btn-blue:hover{background:#122840;}
+.btn-gold{background:var(--gold);color:white;} .btn-gold:hover{background:#8a6408;}
+.btn-outline{background:white;color:var(--ink);border:1px solid var(--line);} .btn-outline:hover{background:var(--cream);}
+.btn-accent{background:var(--accent);color:white;} .btn-accent:hover{background:#a33a15;}
 
-  .hidden { display: none !important; }
+/* TYPE TOGGLE */
+.type-toggle{display:flex;gap:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;}
+.type-btn{flex:1;padding:0.5rem;border:none;background:white;cursor:pointer;font-family:'DM Mono',monospace;
+  font-size:0.7rem;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#888;
+  transition:all 0.15s;border-right:1px solid var(--line);}
+.type-btn:last-child{border-right:none;}
+.type-btn.active-ausgabe{background:var(--accent);color:white;}
+.type-btn.active-einkommen{background:var(--green);color:white;}
 
-  /* MONTH SELECTOR */
-  .month-filter { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-  .month-btn {
-    font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase;
-    letter-spacing: 0.06em; padding: 0.3rem 0.7rem; border: 1px solid var(--line);
-    border-radius: 2px; background: white; cursor: pointer; color: #888; transition: all 0.15s;
-  }
-  .month-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* PERSON SELECTOR (in forms) */
+.person-select-row{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.psel-btn{padding:0.4rem 1rem;border-radius:20px;border:1.5px solid var(--line);background:white;
+  cursor:pointer;font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;color:#888;
+  transition:all 0.15s;user-select:none;}
+.psel-btn:hover{border-color:var(--ink);color:var(--ink);}
+.psel-btn.active-patrick{background:var(--patrick);border-color:var(--patrick);color:white;}
+.psel-btn.active-nina{background:var(--nina);border-color:var(--nina);color:white;}
+.psel-btn.active-haushalt{background:var(--haushalt);border-color:var(--haushalt);color:white;}
 
-  /* FILTER TABS */
-  .filter-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
-  .filter-tab {
-    font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase;
-    letter-spacing: 0.06em; padding: 0.3rem 0.85rem; border-radius: 2px; border: 1px solid var(--line);
-    background: white; cursor: pointer; color: #888; transition: all 0.15s;
-  }
-  .filter-tab.active-all { background: var(--ink); color: white; border-color: var(--ink); }
-  .filter-tab.active-ausgabe { background: var(--accent); color: white; border-color: var(--accent); }
-  .filter-tab.active-einkommen { background: var(--green); color: white; border-color: var(--green); }
-  .filter-tab.active-recurring { background: var(--blue); color: white; border-color: var(--blue); }
+/* KONTO SELECTOR */
+.konto-select-row{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.ksel-btn{padding:0.35rem 0.85rem;border-radius:20px;border:1.5px solid var(--line);background:white;
+  cursor:pointer;font-family:'DM Mono',monospace;font-size:0.68rem;font-weight:500;color:#888;
+  transition:all 0.15s;user-select:none;}
+.ksel-btn:hover{border-color:var(--ink);color:var(--ink);}
+.ksel-btn.active-giro-patrick{background:var(--patrick);border-color:var(--patrick);color:white;}
+.ksel-btn.active-kk-amazon{background:#f90;border-color:#f90;color:#111;}
+.ksel-btn.active-kk-cardcomplete{background:#1a3a5c;border-color:#1a3a5c;color:white;}
+.ksel-btn.active-giro-nina{background:var(--nina);border-color:var(--nina);color:white;}
+.ksel-btn.active-sparkonto{background:var(--sparkonto);border-color:var(--sparkonto);color:white;}
+.ksel-btn.active-haushalt{background:var(--haushalt);border-color:var(--haushalt);color:white;}
 
-  .analyzing-overlay {
-    position: absolute; inset: 0; background: rgba(245,240,232,0.92);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 1rem; z-index: 10; border-radius: 3px;
-  }
-  .analyzing-text { font-family: 'DM Serif Display', serif; font-size: 1.1rem; }
-  .analyzing-sub { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #888; }
-  .pulse-ring { width: 60px; height: 60px; border-radius: 50%; border: 3px solid var(--accent); animation: pulse 1s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.5; } }
+/* PAYMENT PILLS */
+.payment-pills{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.payment-pill{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.85rem;border-radius:20px;
+  border:1.5px solid var(--line);background:white;cursor:pointer;font-family:'DM Mono',monospace;
+  font-size:0.72rem;font-weight:500;color:#888;transition:all 0.15s;user-select:none;}
+.payment-pill:hover{border-color:var(--ink);color:var(--ink);}
+.payment-pill.active-bar{background:#1a1a1a;border-color:#1a1a1a;color:white;}
+.payment-pill.active-kreditkarte{background:var(--blue);border-color:var(--blue);color:white;}
+.payment-pill.active-kk-amazon{background:#f90;border-color:#f90;color:#111;}
+.payment-pill.active-kk-cardcomplete{background:#1a3a5c;border-color:#1a3a5c;color:white;}
+.payment-pill.active-debitkarte{background:var(--green);border-color:var(--green);color:white;}
+.payment-pill.active-ueberweisung{background:var(--gold);border-color:var(--gold);color:white;}
+.pm-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:#aaa;
+  font-family:'DM Mono',monospace;margin-bottom:0.4rem;display:block;}
+.pm-badge{display:inline-flex;align-items:center;gap:0.2rem;font-family:'DM Mono',monospace;
+  font-size:0.62rem;font-weight:500;padding:0.1rem 0.45rem;border-radius:10px;white-space:nowrap;}
+.pm-bar{background:#e8e8e8;color:#444;}
+.pm-kreditkarte{background:var(--blue-soft);color:var(--blue);}
+.pm-kk-amazon{background:#fff3d0;color:#8a5500;}
+.pm-kk-cardcomplete{background:var(--blue-soft);color:var(--blue);}
+.pm-debitkarte{background:var(--green-soft);color:var(--green);}
+.pm-ueberweisung{background:var(--gold-soft);color:var(--gold);}
 
-  .delete-btn { background: none; border: none; cursor: pointer; color: #ccc; font-size: 0.9rem; transition: color 0.15s; }
-  .delete-btn:hover { color: var(--accent); }
+/* RECURRING */
+.recurring-toggle{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;
+  padding:0.75rem 1rem;background:var(--blue-soft);border:1px solid #c0d5ea;border-radius:2px;cursor:pointer;}
+.toggle-switch{width:36px;height:20px;border-radius:10px;background:#ccc;position:relative;
+  transition:background 0.2s;flex-shrink:0;cursor:pointer;}
+.toggle-switch.on{background:var(--blue);}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;
+  border-radius:50%;background:white;transition:transform 0.2s;}
+.toggle-switch.on::after{transform:translateX(16px);}
+.recurring-label{font-family:'DM Mono',monospace;font-size:0.75rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.08em;color:var(--blue);}
+.recurring-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.recurring-list{display:flex;flex-direction:column;gap:0.5rem;}
+.recurring-item{display:flex;align-items:center;gap:1rem;padding:0.85rem 1rem;background:white;
+  border:1px solid var(--line);border-radius:2px;border-left:3px solid var(--blue);}
+.recurring-item-name{flex:1;font-weight:500;font-size:0.85rem;}
+.recurring-item-meta{font-family:'DM Mono',monospace;font-size:0.7rem;color:#888;}
+.recurring-item-amount{font-family:'DM Mono',monospace;font-weight:500;font-size:0.9rem;}
+.recurring-item-amount.out{color:var(--accent);} .recurring-item-amount.in{color:var(--green);}
 
-  /* PAYMENT METHOD PILLS */
-  .payment-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-  .payment-pill {
-    display: flex; align-items: center; gap: 0.4rem;
-    padding: 0.4rem 0.85rem; border-radius: 20px; border: 1.5px solid var(--line);
-    background: white; cursor: pointer; font-family: 'DM Mono', monospace;
-    font-size: 0.72rem; font-weight: 500; color: #888; transition: all 0.15s;
-    user-select: none;
-  }
-  .payment-pill:hover { border-color: var(--ink); color: var(--ink); }
-  .payment-pill.active-bar { background: #1a1a1a; border-color: #1a1a1a; color: white; }
-  .payment-pill.active-kreditkarte { background: var(--blue); border-color: var(--blue); color: white; }
-  .payment-pill.active-debitkarte { background: var(--green); border-color: var(--green); color: white; }
-  .payment-pill.active-ueberweisung { background: var(--gold); border-color: var(--gold); color: white; }
-  .pm-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; font-family: 'DM Mono', monospace; margin-bottom: 0.4rem; display: block; }
-  /* Payment tag in table */
-  .pm-badge {
-    display: inline-flex; align-items: center; gap: 0.2rem;
-    font-family: 'DM Mono', monospace; font-size: 0.62rem; font-weight: 500;
-    padding: 0.1rem 0.45rem; border-radius: 10px; white-space: nowrap;
-  }
-  .pm-bar { background: #e8e8e8; color: #444; }
-  .pm-kreditkarte { background: var(--blue-soft); color: var(--blue); }
-  .pm-debitkarte { background: var(--green-soft); color: var(--green); }
-  .pm-ueberweisung { background: var(--gold-soft); color: var(--gold); }
+/* TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line);
+  border-radius:3px;overflow:hidden;font-size:0.82rem;}
+thead{background:var(--ink);color:var(--paper);}
+thead th{padding:0.65rem 0.85rem;text-align:left;font-family:'DM Mono',monospace;font-size:0.62rem;
+  font-weight:500;text-transform:uppercase;letter-spacing:0.1em;}
+tbody tr{border-bottom:1px solid var(--line);transition:background 0.1s;}
+tbody tr:hover{background:var(--cream);}
+tbody tr.row-income{border-left:3px solid var(--green);}
+tbody tr.row-recurring{border-left:3px solid var(--blue);}
+tbody td{padding:0.6rem 0.85rem;font-family:'DM Mono',monospace;font-size:0.75rem;}
+.td-amount-out{font-weight:500;color:var(--accent);}
+.td-amount-in{font-weight:500;color:var(--green);}
+.tag{display:inline-block;padding:0.15rem 0.5rem;border-radius:2px;font-size:0.62rem;
+  font-family:'DM Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;}
+.tag-lebensmittel{background:var(--green-soft);color:var(--green);}
+.tag-transport{background:var(--gold-soft);color:var(--gold);}
+.tag-wohnen{background:#e8e0f0;color:#6a3a8c;}
+.tag-sonstiges{background:var(--cream);color:#888;}
+.tag-gesundheit{background:#ddf0f5;color:#1a6a7a;}
+.tag-freizeit{background:var(--accent-soft);color:var(--accent);}
+.tag-restaurant{background:#fff3d0;color:#9a6600;}
+.tag-technik{background:#e0e8ff;color:#2a3a9a;}
+.tag-einkommen{background:var(--green-soft);color:var(--green);}
+.tag-mieteinnahmen{background:#e0e8ff;color:#2a3a9a;}
+.tag-nebenverdienst{background:var(--gold-soft);color:var(--gold);}
+.tag-kapital{background:#ddf0f5;color:#1a6a7a;}
+.tag-sonstige-einnahmen{background:var(--cream);color:#888;}
 
-  .steps-list { counter-reset: steps; }
-  .step-item {
-    counter-increment: steps; padding: 0.75rem 1rem 0.75rem 3rem;
-    border-bottom: 1px solid var(--line); position: relative; font-size: 0.85rem; line-height: 1.5;
-  }
-  .step-item:last-child { border-bottom: none; }
-  .step-item::before {
-    content: counter(steps); position: absolute; left: 0.75rem; top: 0.75rem;
-    width: 22px; height: 22px; background: var(--accent); color: white; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'DM Mono', monospace; font-size: 0.68rem; font-weight: 500;
-  }
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:white;border:1px solid var(--line);border-radius:3px;padding:1.25rem 1.5rem;
+  box-shadow:0 1px 4px var(--shadow);}
+.stat-card.green-card{border-left:4px solid var(--green);}
+.stat-card.red-card{border-left:4px solid var(--accent);}
+.stat-card.blue-card{border-left:4px solid var(--blue);}
+.stat-card.nina-card{border-left:4px solid var(--nina);}
+.stat-card.haushalt-card{border-left:4px solid var(--haushalt);}
+.stat-label{font-family:'DM Mono',monospace;font-size:0.65rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:#888;margin-bottom:0.4rem;}
+.stat-value{font-family:'DM Serif Display',serif;font-size:1.8rem;letter-spacing:-0.02em;line-height:1;}
+.stat-value.income{color:var(--green);} .stat-value.expense{color:var(--accent);}
+.stat-value.positive{color:var(--green);} .stat-value.negative{color:var(--accent);}
+.stat-sub{font-family:'DM Mono',monospace;font-size:0.7rem;color:#aaa;margin-top:0.3rem;}
+.cat-bars{display:flex;flex-direction:column;gap:0.6rem;}
+.cat-bar-row{display:flex;align-items:center;gap:0.75rem;}
+.cat-bar-label{font-family:'DM Mono',monospace;font-size:0.7rem;width:120px;flex-shrink:0;
+  text-transform:uppercase;letter-spacing:0.06em;}
+.cat-bar-track{flex:1;height:8px;background:var(--cream);border-radius:2px;overflow:hidden;}
+.cat-bar-fill{height:100%;border-radius:2px;transition:width 0.5s ease;}
+.cat-bar-amount{font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;width:70px;text-align:right;}
 
-  /* RECURRING LIST */
-  .recurring-list { display: flex; flex-direction: column; gap: 0.5rem; }
-  .recurring-item {
-    display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1rem;
-    background: white; border: 1px solid var(--line); border-radius: 2px;
-    border-left: 3px solid var(--blue);
-  }
-  .recurring-item-name { flex: 1; font-weight: 500; font-size: 0.85rem; }
-  .recurring-item-meta { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #888; }
-  .recurring-item-amount { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 0.9rem; }
-  .recurring-item-amount.out { color: var(--accent); }
-  .recurring-item-amount.in { color: var(--green); }
+/* BALANCE BAR */
+.balance-bar{background:white;border:1px solid var(--line);border-radius:3px;padding:1.25rem 1.5rem;
+  margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.balance-label{font-family:'DM Mono',monospace;font-size:0.68rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:#888;margin-bottom:0.2rem;}
+.balance-track{flex:1;min-width:200px;height:12px;background:var(--cream);border-radius:6px;overflow:hidden;}
+.balance-fill{height:100%;border-radius:6px;transition:width 0.6s ease;}
 
-  /* BALANCE BAR */
-  .balance-bar {
-    background: white; border: 1px solid var(--line); border-radius: 3px;
-    padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
-    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
-  }
-  .balance-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin-bottom: 0.2rem; }
-  .balance-track { flex: 1; min-width: 200px; height: 12px; background: var(--cream); border-radius: 6px; overflow: hidden; position: relative; }
-  .balance-fill { height: 100%; border-radius: 6px; transition: width 0.6s ease; }
+/* SECTION */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem;}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.3rem;letter-spacing:-0.01em;}
+.section-meta{font-family:'DM Mono',monospace;font-size:0.7rem;color:#aaa;}
+.month-filter{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.month-btn{font-family:'DM Mono',monospace;font-size:0.68rem;text-transform:uppercase;
+  letter-spacing:0.06em;padding:0.3rem 0.7rem;border:1px solid var(--line);border-radius:2px;
+  background:white;cursor:pointer;color:#888;transition:all 0.15s;}
+.month-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.filter-tabs{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;}
+.filter-tab{font-family:'DM Mono',monospace;font-size:0.68rem;text-transform:uppercase;
+  letter-spacing:0.06em;padding:0.3rem 0.85rem;border-radius:2px;border:1px solid var(--line);
+  background:white;cursor:pointer;color:#888;transition:all 0.15s;}
+.filter-tab.active-all{background:var(--ink);color:white;border-color:var(--ink);}
+.filter-tab.active-ausgabe{background:var(--accent);color:white;border-color:var(--accent);}
+.filter-tab.active-einkommen{background:var(--green);color:white;border-color:var(--green);}
+
+/* INFO BOX */
+.info-box{background:var(--gold-soft);border:1px solid #e8d090;border-radius:3px;
+  padding:1rem 1.25rem;margin-bottom:1.5rem;}
+.info-box-title{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--gold);margin-bottom:0.5rem;}
+.info-box p{font-size:0.82rem;color:#5a4500;line-height:1.5;}
+
+/* MISC */
+.hidden{display:none !important;}
+.steps-list{counter-reset:steps;}
+.step-item{counter-increment:steps;padding:0.75rem 1rem 0.75rem 3rem;border-bottom:1px solid var(--line);
+  position:relative;font-size:0.85rem;line-height:1.5;}
+.step-item:last-child{border-bottom:none;}
+.step-item::before{content:counter(steps);position:absolute;left:0.75rem;top:0.75rem;width:22px;height:22px;
+  background:var(--accent);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:0.68rem;font-weight:500;}
+.delete-btn{background:none;border:none;cursor:pointer;color:#ccc;font-size:0.9rem;transition:color 0.15s;}
+.delete-btn:hover{color:var(--accent);}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);
+  border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;margin-right:0.5rem;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--ink);color:var(--paper);
+  padding:0.75rem 1.25rem;border-radius:3px;font-family:'DM Mono',monospace;font-size:0.78rem;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);transform:translateY(100px);opacity:0;transition:all 0.3s;
+  z-index:999;max-width:320px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.success{background:var(--green);} .toast.error{background:var(--accent);}
+.analyzing-overlay{position:absolute;inset:0;background:rgba(245,240,232,0.92);display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:10;border-radius:3px;}
+.analyzing-text{font-family:'DM Serif Display',serif;font-size:1.1rem;}
+.analyzing-sub{font-family:'DM Mono',monospace;font-size:0.72rem;color:#888;}
+.pulse-ring{width:60px;height:60px;border-radius:50%;border:3px solid var(--accent);
+  animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.2);opacity:0.5;}}
+.manual-form{background:white;border:1px solid var(--line);border-radius:3px;padding:1.5rem;
+  box-shadow:0 2px 8px var(--shadow);}
+
+/* KONTEN OVERVIEW */
+.konten-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.konto-card{background:white;border:1px solid var(--line);border-radius:3px;padding:1.25rem 1.5rem;
+  box-shadow:0 1px 4px var(--shadow);}
+.konto-card.kc-giro-patrick{border-left:4px solid var(--patrick);}
+.konto-card.kc-kk-amazon{border-left:4px solid #f90;}
+.konto-card.kc-kk-cardcomplete{border-left:4px solid var(--blue);}
+.konto-card.kc-giro-nina{border-left:4px solid var(--nina);}
+.konto-card.kc-haushalt{border-left:4px solid var(--haushalt);}
+.konto-card.kc-sparkonto{border-left:4px solid var(--sparkonto);}
+.konto-card-label{font-family:'DM Mono',monospace;font-size:0.65rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:#888;margin-bottom:0.4rem;}
+.konto-card-value{font-family:'DM Serif Display',serif;font-size:1.6rem;letter-spacing:-0.02em;line-height:1;}
+.konto-card-sub{font-family:'DM Mono',monospace;font-size:0.7rem;color:#aaa;margin-top:0.25rem;}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">Mein<span>Buch</span></div>
-  <div class="header-actions">
+  <div class="person-switcher">
+    <button class="person-btn active-alle" id="pBtn-alle" onclick="setPerson('alle')">👥 Alle</button>
+    <button class="person-btn" id="pBtn-patrick" onclick="setPerson('patrick')">👤 Patrick</button>
+    <button class="person-btn" id="pBtn-nina" onclick="setPerson('nina')">👤 Nina</button>
+    <button class="person-btn" id="pBtn-haushalt" onclick="setPerson('haushalt')">🏠 Haushalt</button>
+  </div>
+  <div class="header-right">
     <span id="connectionStatus" class="status-text">
       <span class="status-dot" id="statusDot"></span>
       <span id="statusLabel">Nicht verbunden</span>
     </span>
-    <button class="btn-sm" onclick="showTab('einstellungen')">⚙ Einstellungen</button>
+    <button class="btn-sm" onclick="showTab('einstellungen')">⚙</button>
   </div>
 </header>
+
+<div id="contextBar" class="context-bar ctx-alle">
+  <span id="contextIcon">👥</span>
+  <strong id="contextName">Alle Personen</strong>
+  <span id="contextDesc" style="opacity:0.7">· Gesamtübersicht</span>
+</div>
 
 <div class="tabs">
   <button class="tab active" id="tabScan" onclick="showTab('scan')">📷 Scan</button>
@@ -442,16 +407,14 @@
 <div id="tab-scan" class="container">
   <div class="section-head">
     <div class="section-title">Rechnung scannen</div>
-    <div class="section-meta" id="scanCount">0 Einträge gespeichert</div>
+    <div class="section-meta" id="scanCount">0 Einträge</div>
   </div>
-
   <div class="scan-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
     <input type="file" id="fileInput" accept="image/*" onchange="handleFile(this.files[0])">
     <div class="scan-icon">📄</div>
     <div class="scan-label">Rechnung hier ablegen</div>
-    <div class="scan-sub">oder klicken zum Auswählen · JPG, PNG, HEIC · KI erkennt Daten automatisch</div>
+    <div class="scan-sub">oder klicken · JPG, PNG, HEIC · KI erkennt Daten automatisch</div>
   </div>
-
   <div class="scan-grid" id="scanResult" style="display:none">
     <div class="preview-box" id="previewBox" style="position:relative">
       <img id="previewImg" src="" alt="Vorschau">
@@ -466,6 +429,18 @@
       <div class="result-field">
         <label>Betrag</label>
         <div class="amount-large" id="displayAmount">—</div>
+      </div>
+      <div class="result-field">
+        <label>Person</label>
+        <div class="person-select-row" id="scanPersonPills">
+          <div class="psel-btn active-patrick" data-val="patrick" onclick="selectScanPerson('patrick')">👤 Patrick</div>
+          <div class="psel-btn" data-val="nina" onclick="selectScanPerson('nina')">👤 Nina</div>
+          <div class="psel-btn" data-val="haushalt" onclick="selectScanPerson('haushalt')">🏠 Haushalt</div>
+        </div>
+      </div>
+      <div class="result-field">
+        <label>Konto</label>
+        <div class="konto-select-row" id="scanKontoPills"></div>
       </div>
       <div class="result-field">
         <label>Händler / Beschreibung</label>
@@ -489,12 +464,7 @@
       </div>
       <div class="result-field">
         <label>Zahlungsmittel</label>
-        <div class="payment-pills" id="scanPaymentPills">
-          <div class="payment-pill active-bar" data-val="bar" onclick="selectPayment('scan','bar')">💵 Bar</div>
-          <div class="payment-pill" data-val="debitkarte" onclick="selectPayment('scan','debitkarte')">💳 Debitkarte</div>
-          <div class="payment-pill" data-val="kreditkarte" onclick="selectPayment('scan','kreditkarte')">💎 Kreditkarte</div>
-          <div class="payment-pill" data-val="ueberweisung" onclick="selectPayment('scan','ueberweisung')">🏦 Überweisung</div>
-        </div>
+        <div class="payment-pills" id="scanPaymentPills"></div>
       </div>
       <div class="result-field">
         <label>Notiz</label>
@@ -510,23 +480,31 @@
 
 <!-- ===================== MANUELL TAB ===================== -->
 <div id="tab-manuell" class="container hidden">
-  <div class="section-head">
-    <div class="section-title">Manueller Eintrag</div>
-  </div>
-
+  <div class="section-head"><div class="section-title">Manueller Eintrag</div></div>
   <div class="manual-form">
-    <!-- TYPE TOGGLE -->
     <div style="margin-bottom:1.25rem">
-      <div class="form-field" style="margin-bottom:0.75rem">
-        <label>Art des Eintrags</label>
-      </div>
+      <div class="form-field" style="margin-bottom:0.75rem"><label>Art des Eintrags</label></div>
       <div class="type-toggle">
         <button class="type-btn active-ausgabe" id="typeAusgabeBtn" onclick="setManualType('ausgabe')">📤 Ausgabe</button>
         <button class="type-btn" id="typeEinkommenBtn" onclick="setManualType('einkommen')">📥 Einkommen</button>
       </div>
     </div>
 
-    <div class="form-row three">
+    <div style="margin-bottom:1rem">
+      <span class="pm-label">Person</span>
+      <div class="person-select-row" id="manualPersonPills">
+        <div class="psel-btn active-patrick" data-val="patrick" onclick="selectManualPerson('patrick')">👤 Patrick</div>
+        <div class="psel-btn" data-val="nina" onclick="selectManualPerson('nina')">👤 Nina</div>
+        <div class="psel-btn" data-val="haushalt" onclick="selectManualPerson('haushalt')">🏠 Haushalt</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <span class="pm-label">Konto</span>
+      <div class="konto-select-row" id="manualKontoPills"></div>
+    </div>
+
+    <div class="form-row four">
       <div class="form-field">
         <label id="manualHaendlerLabel">Händler / Beschreibung</label>
         <input type="text" id="manualHaendler" placeholder="z.B. Rewe, Gehalt…">
@@ -539,9 +517,6 @@
         <label>Datum</label>
         <input type="date" id="manualDatum">
       </div>
-    </div>
-
-    <div class="form-row">
       <div class="form-field" id="manualKategorieWrap">
         <label>Kategorie</label>
         <select id="manualKategorie">
@@ -568,20 +543,13 @@
 
     <div style="margin-bottom:1rem">
       <span class="pm-label">Zahlungsmittel</span>
-      <div class="payment-pills" id="manualPaymentPills">
-        <div class="payment-pill active-bar" data-val="bar" onclick="selectPayment('manual','bar')">💵 Bar</div>
-        <div class="payment-pill" data-val="debitkarte" onclick="selectPayment('manual','debitkarte')">💳 Debitkarte</div>
-        <div class="payment-pill" data-val="kreditkarte" onclick="selectPayment('manual','kreditkarte')">💎 Kreditkarte</div>
-        <div class="payment-pill" data-val="ueberweisung" onclick="selectPayment('manual','ueberweisung')">🏦 Überweisung</div>
-      </div>
+      <div class="payment-pills" id="manualPaymentPills"></div>
     </div>
 
-    <!-- RECURRING OPTION -->
     <div class="recurring-toggle" onclick="toggleManualRecurring()" id="recurringToggle">
       <div class="toggle-switch" id="recurringSwitch"></div>
       <div class="recurring-label">🔄 Als wiederkehrende Zahlung speichern</div>
     </div>
-
     <div id="recurringOptions" class="hidden" style="margin-bottom:1rem">
       <div class="recurring-options">
         <div class="form-field">
@@ -599,7 +567,6 @@
         </div>
       </div>
     </div>
-
     <div class="action-row">
       <button class="btn-main btn-green" id="manualSaveBtn" onclick="saveManualEntry()">✓ Speichern</button>
       <button class="btn-main btn-outline" onclick="resetManualForm()">↺ Zurücksetzen</button>
@@ -611,48 +578,36 @@
 <div id="tab-wiederkehrend" class="container hidden">
   <div class="section-head">
     <div class="section-title">Wiederkehrende Zahlungen</div>
-    <button class="btn-sm primary" onclick="applyDueRecurrings()" style="font-family:'DM Mono',monospace;font-size:0.68rem;padding:0.4rem 1rem;border-radius:2px;border:none;cursor:pointer;background:var(--blue);color:white;text-transform:uppercase;letter-spacing:0.08em">⚡ Fällige eintragen</button>
+    <button onclick="applyDueRecurrings()" style="font-family:'DM Mono',monospace;font-size:0.68rem;padding:0.4rem 1rem;border-radius:2px;border:none;cursor:pointer;background:var(--blue);color:white;text-transform:uppercase;letter-spacing:0.08em">⚡ Fällige eintragen</button>
   </div>
-
   <div id="recurringDueAlert" class="hidden" style="background:var(--blue-soft);border:1px solid #c0d5ea;border-radius:3px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--blue)"></div>
-
   <div id="recurringListWrap">
-    <div style="text-align:center;color:#ccc;font-family:'DM Mono',monospace;font-size:0.78rem;padding:3rem">
-      Noch keine wiederkehrenden Zahlungen.<br>Im Tab "Manuell" bei "Wiederkehrend" aktivieren.
-    </div>
+    <div style="text-align:center;color:#ccc;font-family:'DM Mono',monospace;font-size:0.78rem;padding:3rem">Noch keine wiederkehrenden Zahlungen.</div>
   </div>
 </div>
 
-<!-- ===================== AUSGABEN/ÜBERSICHT TAB ===================== -->
+<!-- ===================== ÜBERSICHT TAB ===================== -->
 <div id="tab-ausgaben" class="container hidden">
   <div class="section-head">
     <div class="section-title">Übersicht</div>
-    <button onclick="exportCSV()" style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:0.4rem 1rem;border-radius:2px;border:none;cursor:pointer;background:var(--ink);color:var(--paper);text-transform:uppercase;letter-spacing:0.08em">↓ CSV Export</button>
+    <button onclick="exportCSV()" style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:0.4rem 1rem;border-radius:2px;border:none;cursor:pointer;background:var(--ink);color:var(--paper);text-transform:uppercase;letter-spacing:0.08em">↓ CSV</button>
   </div>
-
   <div class="month-filter" id="monthFilter"></div>
   <div class="filter-tabs">
     <button class="filter-tab active-all" id="ftAll" onclick="setFilter('all')">Alle</button>
     <button class="filter-tab" id="ftAusgabe" onclick="setFilter('ausgabe')">📤 Ausgaben</button>
     <button class="filter-tab" id="ftEinkommen" onclick="setFilter('einkommen')">📥 Einkommen</button>
   </div>
-
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Art</th>
-          <th>Datum</th>
-          <th>Beschreibung</th>
-          <th>Kategorie</th>
-          <th>Zahlung</th>
-          <th>Notiz</th>
-          <th>Betrag</th>
-          <th></th>
+          <th>Art</th><th>Person</th><th>Konto</th><th>Datum</th><th>Beschreibung</th>
+          <th>Kategorie</th><th>Zahlung</th><th>Notiz</th><th>Betrag</th><th></th>
         </tr>
       </thead>
       <tbody id="ausgabenTable">
-        <tr><td colspan="7" style="text-align:center;color:#ccc;font-family:'DM Mono',monospace;font-size:0.78rem;padding:2rem">Noch keine Einträge</td></tr>
+        <tr><td colspan="10" style="text-align:center;color:#ccc;font-family:'DM Mono',monospace;font-size:0.78rem;padding:2rem">Keine Einträge</td></tr>
       </tbody>
     </table>
   </div>
@@ -660,10 +615,9 @@
 
 <!-- ===================== AUSWERTUNG TAB ===================== -->
 <div id="tab-auswertung" class="container hidden">
-  <div class="section-title" style="margin-bottom:1.25rem">Monatsauswertung</div>
+  <div class="section-title" style="margin-bottom:1.25rem">Auswertung</div>
 
-  <!-- BALANCE BAR -->
-  <div class="balance-bar" id="balanceBar">
+  <div class="balance-bar">
     <div>
       <div class="balance-label">Bilanz</div>
       <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;letter-spacing:-0.02em" id="balanceValue">€ 0</div>
@@ -672,43 +626,30 @@
       <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:0.65rem;color:#888;margin-bottom:0.35rem">
         <span>Ausgaben</span><span>Einkommen</span>
       </div>
-      <div class="balance-track">
-        <div class="balance-fill" id="balanceFill" style="width:0%;background:var(--accent)"></div>
-      </div>
+      <div class="balance-track"><div class="balance-fill" id="balanceFill" style="width:0%"></div></div>
     </div>
   </div>
 
   <div class="stats-grid">
-    <div class="stat-card green-card">
-      <div class="stat-label">Einkommen</div>
-      <div class="stat-value income" id="statIncome">€ 0</div>
-      <div class="stat-sub" id="statIncomeCount">0 Einnahmen</div>
-    </div>
-    <div class="stat-card red-card">
-      <div class="stat-label">Ausgaben</div>
-      <div class="stat-value expense" id="statTotal">€ 0</div>
-      <div class="stat-sub" id="statCount">0 Belege</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Netto (Differenz)</div>
-      <div class="stat-value" id="statNetto">€ 0</div>
-      <div class="stat-sub" id="statMonth">Dieser Monat</div>
-    </div>
-    <div class="stat-card blue-card">
-      <div class="stat-label">Wiederkehrend/Monat</div>
-      <div class="stat-value" id="statRecurring">€ 0</div>
-      <div class="stat-sub" id="statRecurringCount">0 Zahlungen</div>
-    </div>
+    <div class="stat-card green-card"><div class="stat-label">Einkommen</div><div class="stat-value income" id="statIncome">€ 0</div><div class="stat-sub" id="statIncomeCount">0 Einnahmen</div></div>
+    <div class="stat-card red-card"><div class="stat-label">Ausgaben</div><div class="stat-value expense" id="statTotal">€ 0</div><div class="stat-sub" id="statCount">0 Belege</div></div>
+    <div class="stat-card"><div class="stat-label">Netto</div><div class="stat-value" id="statNetto">€ 0</div><div class="stat-sub" id="statMonth">Dieser Monat</div></div>
+    <div class="stat-card blue-card"><div class="stat-label">Wiederkehrend/Mo</div><div class="stat-value" id="statRecurring">€ 0</div><div class="stat-sub" id="statRecurringCount">0 aktiv</div></div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;flex-wrap:wrap">
+  <div style="margin-bottom:1.25rem">
+    <div class="section-title" style="font-size:1rem;margin-bottom:0.75rem">Kontenübersicht</div>
+    <div class="konten-grid" id="kontenGrid"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
     <div class="setup-card" style="margin-bottom:0">
       <div class="result-title">Ausgaben nach Kategorie</div>
       <div class="cat-bars" id="catBars"></div>
     </div>
     <div class="setup-card" style="margin-bottom:0">
-      <div class="result-title">Einnahmen nach Art</div>
-      <div class="cat-bars" id="incomeBars"></div>
+      <div class="result-title">Ausgaben nach Person</div>
+      <div class="cat-bars" id="personBars"></div>
     </div>
   </div>
 </div>
@@ -716,93 +657,37 @@
 <!-- ===================== EINSTELLUNGEN TAB ===================== -->
 <div id="tab-einstellungen" class="container hidden">
   <div class="section-title" style="margin-bottom:1.5rem">Einstellungen</div>
-
-  <div class="info-box">
-    <div class="info-box-title">🔑 So verbindest du Google Sheets</div>
-    <p>Dieses Tool schreibt per Google Apps Script in dein Spreadsheet. Du brauchst dafür eine kostenlose Web App URL aus deinem Google-Konto.</p>
-  </div>
-
   <div class="setup-card">
     <div class="setup-title"><span class="step-num">1</span> API-Schlüssel</div>
     <div class="input-row">
-      <div class="field">
-        <label>Claude API Key</label>
-        <input type="password" id="apiKey" placeholder="sk-ant-..." onchange="saveSettings()">
-      </div>
+      <div class="field"><label>Claude API Key</label><input type="password" id="apiKey" placeholder="sk-ant-..." onchange="saveSettings()"></div>
     </div>
-    <div class="status-text" style="font-size:0.72rem">Dein API-Key wird nur lokal im Browser gespeichert — nicht übertragen.</div>
+    <div class="status-text" style="font-size:0.72rem">Wird nur lokal im Browser gespeichert.</div>
   </div>
-
   <div class="setup-card">
     <div class="setup-title"><span class="step-num">2</span> Google Sheets verbinden</div>
-    <div class="steps-list">
-      <div class="step-item">Öffne <a href="https://sheets.google.com" target="_blank">Google Sheets</a> und erstelle ein neues Spreadsheet.</div>
-      <div class="step-item">Öffne <strong>Erweiterungen → Apps Script</strong> und füge das Script ein. Klicke auf <strong>Deployen → Als Web-App</strong>.</div>
-      <div class="step-item">Stelle Zugriff auf <strong>"Jeder"</strong> und kopiere die Web-App-URL.</div>
-    </div>
-    <div style="margin-top:1rem">
-      <button class="btn-main btn-outline" onclick="showScript()" style="max-width:280px">📋 Google Apps Script anzeigen</button>
-    </div>
-    <div id="scriptCode" class="hidden" style="margin-top:1rem">
-      <div class="result-title">Apps Script — in Google Script einfügen:</div>
-      <pre id="scriptPre" style="background:var(--ink);color:var(--paper);padding:1.25rem;border-radius:3px;font-family:'DM Mono',monospace;font-size:0.68rem;overflow-x:auto;line-height:1.6;white-space:pre-wrap">function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var data = JSON.parse(e.postData.contents);
-
-  // Blatt nach Typ wählen
-  var sheetName = data.type === 'einkommen' ? 'Einnahmen' : 'Ausgaben';
-  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
-
-  if (sheet.getLastRow() === 0) {
-    if (data.type === 'einkommen') {
-      sheet.appendRow(["Datum","Quelle","Art","Betrag","Notiz","Erfasst am","Wiederkehrend"]);
-    } else {
-      sheet.appendRow(["Datum","Händler","Kategorie","Zahlungsmittel","Betrag","Notiz","Erfasst am","Wiederkehrend"]);
-    }
-  }
-
-  sheet.appendRow([
-    data.datum,
-    data.haendler,
-    data.kategorie,
-    data.zahlungsmittel || "",
-    data.betrag,
-    data.notiz || "",
-    new Date().toLocaleDateString("de-DE"),
-    data.recurring ? data.recurringInterval : ""
-  ]);
-
-  return ContentService
-    .createTextOutput(JSON.stringify({status: "ok"}))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-      <button class="btn-main btn-outline" onclick="copyScript()" style="max-width:180px;margin-top:0.75rem">📋 Kopieren</button>
-    </div>
-    <div class="input-row" style="margin-top:1.25rem">
-      <div class="field">
-        <label>Google Apps Script Web-App URL</label>
-        <input type="url" id="sheetsUrl" placeholder="https://script.google.com/macros/s/..." onchange="saveSettings()">
-      </div>
+    <div class="input-row">
+      <div class="field"><label>Google Apps Script Web-App URL</label><input type="url" id="sheetsUrl" placeholder="https://script.google.com/macros/s/..." onchange="saveSettings()"></div>
     </div>
     <button class="btn-main btn-accent" onclick="testSheets()" style="max-width:220px;margin-top:0.5rem">⚡ Verbindung testen</button>
+    <div style="margin-top:1rem">
+      <button class="btn-main btn-outline" onclick="showScript()" style="max-width:280px">📋 Apps Script anzeigen</button>
+    </div>
+    <div id="scriptCode" class="hidden" style="margin-top:1rem">
+      <pre id="scriptPre" style="background:var(--ink);color:var(--paper);padding:1.25rem;border-radius:3px;font-family:'DM Mono',monospace;font-size:0.65rem;overflow-x:auto;line-height:1.6;white-space:pre-wrap">// Bitte das aktuelle Script aus der Anleitung verwenden</pre>
+      <button class="btn-main btn-outline" onclick="copyScript()" style="max-width:180px;margin-top:0.75rem">📋 Kopieren</button>
+    </div>
   </div>
-
   <div class="setup-card">
     <div class="setup-title"><span class="step-num">3</span> Präferenzen</div>
     <div class="input-row">
-      <div class="field">
-        <label>Standardwährung</label>
+      <div class="field"><label>Standardwährung</label>
         <select id="currency" onchange="saveSettings()">
-          <option value="€">€ Euro</option>
-          <option value="CHF">CHF Schweizer Franken</option>
-          <option value="$">$ US-Dollar</option>
-          <option value="£">£ Britisches Pfund</option>
+          <option value="€">€ Euro</option><option value="CHF">CHF</option>
+          <option value="$">$ Dollar</option><option value="£">£ Pfund</option>
         </select>
       </div>
-      <div class="field">
-        <label>Monatsbudget für Ausgaben</label>
-        <input type="number" id="budget" placeholder="z.B. 2000" onchange="saveSettings()">
-      </div>
+      <div class="field"><label>Monatsbudget Haushalt</label><input type="number" id="budget" placeholder="z.B. 3000" onchange="saveSettings()"></div>
     </div>
   </div>
 </div>
@@ -811,19 +696,48 @@
 
 <script>
 // ═══════════════════════════════════════
-// STATE — Sheets ist die einzige Datenquelle
+// STATE
 // ═══════════════════════════════════════
-let entries = [];          // wird beim Start aus Sheets geladen
-let recurrings = [];       // wird aus Sheets geladen (Tab "Wiederkehrend")
+let entries = [];
+let recurrings = [];
 let settings = JSON.parse(localStorage.getItem('meinbuch_settings') || '{}');
 let currentImageData = null;
 let activeMonth = 'all';
 let activeFilter = 'all';
+let activePerson = 'alle'; // global person filter
+
+// Per-form state
 let manualType = 'ausgabe';
 let manualRecurringOn = false;
 let scanPaymentMode = 'bar';
 let manualPaymentMode = 'bar';
-let sheetsLoaded = false;
+let scanPerson = 'patrick';
+let manualPerson = 'patrick';
+let scanKonto = 'giro-patrick';
+let manualKonto = 'giro-patrick';
+
+// Konto definitions per person
+const KONTEN = {
+  patrick: [
+    { val: 'giro-patrick',   label: '🏦 Girokonto'      },
+    { val: 'kk-amazon',      label: '🛒 Amazon KK'       },
+    { val: 'kk-cardcomplete',label: '💎 CardComplete'    }
+  ],
+  nina: [
+    { val: 'giro-nina',      label: '🏦 Girokonto'       },
+    { val: 'sparkonto',      label: '💰 Sparkonto'       }
+  ],
+  haushalt: [
+    { val: 'haushalt',       label: '🏠 Gemeins. Giro'   }
+  ]
+};
+
+const PERSON_META = {
+  alle:     { icon:'👥', name:'Alle Personen',  desc:'Gesamtübersicht',       ctx:'alle'     },
+  patrick:  { icon:'👤', name:'Patrick',         desc:'Persönliche Ausgaben',  ctx:'patrick'  },
+  nina:     { icon:'👤', name:'Nina',            desc:'Persönliche Ausgaben',  ctx:'nina'     },
+  haushalt: { icon:'🏠', name:'Haushalt',        desc:'Gemeinsames Konto',     ctx:'haushalt' }
+};
 
 // ═══════════════════════════════════════
 // INIT
@@ -836,23 +750,197 @@ function init() {
   document.getElementById('manualDatum').value = today();
   document.getElementById('recurringNextDate').value = nextMonth();
   updateConnectionStatus();
+  renderKontoPills('scan', scanPerson);
+  renderKontoPills('manual', manualPerson);
+  renderPaymentPills('scan', scanPerson);
+  renderPaymentPills('manual', manualPerson);
 
   const dz = document.getElementById('dropZone');
   dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragging'); });
   dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
   dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragging'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
 
-  if (settings.sheetsUrl) {
-    loadFromSheets();
-  } else {
-    renderTable(); renderStats(); renderRecurringList(); updateScanCount();
-  }
+  if (settings.sheetsUrl) loadFromSheets();
+  else { renderTable(); renderStats(); renderRecurringList(); updateScanCount(); }
 }
 
 function today() { return new Date().toISOString().split('T')[0]; }
-function nextMonth() {
-  const d = new Date(); d.setMonth(d.getMonth() + 1);
-  return d.toISOString().split('T')[0];
+function nextMonth() { const d = new Date(); d.setMonth(d.getMonth()+1); return d.toISOString().split('T')[0]; }
+
+// ═══════════════════════════════════════
+// PERSON SWITCHER
+// ═══════════════════════════════════════
+function setPerson(p) {
+  activePerson = p;
+  // Update header buttons
+  ['alle','patrick','nina','haushalt'].forEach(x => {
+    const btn = document.getElementById('pBtn-' + x);
+    btn.className = 'person-btn' + (x === p ? ` active-${x}` : '');
+  });
+  // Update context bar
+  const meta = PERSON_META[p];
+  const bar = document.getElementById('contextBar');
+  bar.className = `context-bar ctx-${p}`;
+  document.getElementById('contextIcon').textContent = meta.icon;
+  document.getElementById('contextName').textContent = meta.name;
+  document.getElementById('contextDesc').textContent = '· ' + meta.desc;
+  renderTable();
+  renderStats();
+}
+
+// ═══════════════════════════════════════
+// KONTO PILLS
+// ═══════════════════════════════════════
+function renderKontoPills(ctx, person) {
+  const id = ctx === 'scan' ? 'scanKontoPills' : 'manualKontoPills';
+  const konten = KONTEN[person] || [];
+  const currentKonto = ctx === 'scan' ? scanKonto : manualKonto;
+  // Pick first konto of this person if current doesn't belong
+  const valid = konten.find(k => k.val === currentKonto);
+  const selected = valid ? currentKonto : (konten[0]?.val || '');
+  if (ctx === 'scan') scanKonto = selected;
+  else manualKonto = selected;
+
+  document.getElementById(id).innerHTML = konten.map(k =>
+    `<div class="ksel-btn ${k.val === selected ? 'active-'+k.val : ''}" data-val="${k.val}" onclick="selectKonto('${ctx}','${k.val}')">${k.label}</div>`
+  ).join('');
+}
+
+function selectKonto(ctx, val) {
+  if (ctx === 'scan') scanKonto = val;
+  else manualKonto = val;
+  const id = ctx === 'scan' ? 'scanKontoPills' : 'manualKontoPills';
+  document.querySelectorAll(`#${id} .ksel-btn`).forEach(b => {
+    b.className = 'ksel-btn' + (b.dataset.val === val ? ' active-'+val : '');
+  });
+}
+
+function selectScanPerson(p) {
+  scanPerson = p;
+  document.querySelectorAll('#scanPersonPills .psel-btn').forEach(b => {
+    b.className = 'psel-btn' + (b.dataset.val === p ? ' active-'+p : '');
+  });
+  renderKontoPills('scan', p);
+  renderPaymentPills('scan', p);
+}
+
+function selectManualPerson(p) {
+  manualPerson = p;
+  document.querySelectorAll('#manualPersonPills .psel-btn').forEach(b => {
+    b.className = 'psel-btn' + (b.dataset.val === p ? ' active-'+p : '');
+  });
+  renderKontoPills('manual', p);
+  renderPaymentPills('manual', p);
+}
+
+// ═══════════════════════════════════════
+// PAYMENT METHOD
+// ═══════════════════════════════════════
+const PAYMENT_OPTIONS = {
+  patrick: [
+    { val:'bar',             label:'💵 Bar'           },
+    { val:'debitkarte',      label:'💳 Debitkarte'    },
+    { val:'kk-amazon',       label:'🛒 Amazon KK'     },
+    { val:'kk-cardcomplete', label:'💎 CardComplete'  },
+    { val:'ueberweisung',    label:'🏦 Überweisung'   }
+  ],
+  nina: [
+    { val:'bar',             label:'💵 Bar'           },
+    { val:'debitkarte',      label:'💳 Debitkarte'    },
+    { val:'kreditkarte',     label:'💎 Kreditkarte'   },
+    { val:'ueberweisung',    label:'🏦 Überweisung'   }
+  ],
+  haushalt: [
+    { val:'ueberweisung',    label:'🏦 Überweisung'   },
+    { val:'debitkarte',      label:'💳 Debitkarte'    },
+    { val:'bar',             label:'💵 Bar'           }
+  ]
+};
+
+function renderPaymentPills(ctx, person) {
+  const id = ctx === 'scan' ? 'scanPaymentPills' : 'manualPaymentPills';
+  const currentVal = ctx === 'scan' ? scanPaymentMode : manualPaymentMode;
+  const options = PAYMENT_OPTIONS[person] || PAYMENT_OPTIONS.nina;
+  // If current selection not valid for this person, reset to 'bar'
+  const validVals = options.map(o => o.val);
+  const selected = validVals.includes(currentVal) ? currentVal : 'bar';
+  if (ctx === 'scan') scanPaymentMode = selected;
+  else manualPaymentMode = selected;
+
+  document.getElementById(id).innerHTML = options.map(o =>
+    `<div class="payment-pill${o.val === selected ? ' active-'+o.val : ''}" data-val="${o.val}" onclick="selectPayment('${ctx}','${o.val}')">${o.label}</div>`
+  ).join('');
+}
+
+function selectPayment(ctx, val) {
+  if (ctx === 'scan') scanPaymentMode = val;
+  else manualPaymentMode = val;
+  const id = ctx === 'scan' ? 'scanPaymentPills' : 'manualPaymentPills';
+  document.querySelectorAll(`#${id} .payment-pill`).forEach(p => {
+    p.className = 'payment-pill' + (p.dataset.val === val ? ` active-${val}` : '');
+  });
+}
+
+function pmBadge(pm) {
+  const map = {
+    bar:'💵 Bar', debitkarte:'💳 Debitkarte',
+    kreditkarte:'💎 Kreditkarte',
+    'kk-amazon':'🛒 Amazon KK', 'kk-cardcomplete':'💎 CardComplete',
+    ueberweisung:'🏦 Überweisung'
+  };
+  const cls = {
+    bar:'pm-bar', debitkarte:'pm-debitkarte',
+    kreditkarte:'pm-kreditkarte',
+    'kk-amazon':'pm-kk-amazon', 'kk-cardcomplete':'pm-kk-cardcomplete',
+    ueberweisung:'pm-ueberweisung'
+  };
+  return `<span class="pm-badge ${cls[pm]||'pm-bar'}">${map[pm]||pm||'—'}</span>`;
+}
+
+function kontoBadge(konto) {
+  const map = {
+    'giro-patrick':   '🏦 Patrick Giro',
+    'kk-amazon':      '🛒 Amazon KK',
+    'kk-cardcomplete':'💎 CardComplete',
+    'giro-nina':      '🏦 Nina Giro',
+    'sparkonto':      '💰 Sparkonto',
+    'haushalt':       '🏠 Gemeins. Giro'
+  };
+  const cls = {
+    'giro-patrick':   'kb-giro-patrick',
+    'kk-amazon':      'kb-kk-amazon',
+    'kk-cardcomplete':'kb-kk-cardcomplete',
+    'giro-nina':      'kb-giro-nina',
+    'sparkonto':      'kb-sparkonto',
+    'haushalt':       'kb-haushalt'
+  };
+  return `<span class="konto-badge ${cls[konto]||''}">${map[konto]||konto||'—'}</span>`;
+}
+
+function personBadge(person) {
+  const map = {patrick:'👤 Patrick',nina:'👤 Nina',haushalt:'🏠 Haushalt'};
+  const cls = {patrick:'pb-patrick',nina:'pb-nina',haushalt:'pb-haushalt'};
+  return `<span class="person-badge ${cls[person]||'pb-alle'}">${map[person]||person||'—'}</span>`;
+}
+
+// ═══════════════════════════════════════
+// MANUAL TYPE
+// ═══════════════════════════════════════
+function setManualType(type) {
+  manualType = type;
+  document.getElementById('typeAusgabeBtn').className = 'type-btn' + (type==='ausgabe'?' active-ausgabe':'');
+  document.getElementById('typeEinkommenBtn').className = 'type-btn' + (type==='einkommen'?' active-einkommen':'');
+  document.getElementById('manualKategorieWrap').style.display = type==='ausgabe'?'':'none';
+  document.getElementById('manualEinkommenKatWrap').style.display = type==='einkommen'?'':'none';
+  document.getElementById('manualHaendlerLabel').textContent = type==='ausgabe'?'Händler / Beschreibung':'Quelle / Arbeitgeber';
+  document.getElementById('manualSaveBtn').className = 'btn-main '+(type==='ausgabe'?'btn-green':'btn-blue');
+  document.getElementById('manualSaveBtn').textContent = type==='ausgabe'?'✓ Ausgabe speichern':'✓ Einkommen speichern';
+}
+
+function toggleManualRecurring() {
+  manualRecurringOn = !manualRecurringOn;
+  document.getElementById('recurringSwitch').className = 'toggle-switch'+(manualRecurringOn?' on':'');
+  document.getElementById('recurringOptions').classList.toggle('hidden', !manualRecurringOn);
 }
 
 // ═══════════════════════════════════════
@@ -868,18 +956,11 @@ async function loadFromSheets() {
     const data = await res.json();
     entries = data.entries || [];
     recurrings = data.recurrings || [];
-    sheetsLoaded = true;
-    renderTable();
-    renderStats();
-    renderRecurringList();
-    updateScanCount();
-    checkDueRecurrings();
+    renderTable(); renderStats(); renderRecurringList(); updateScanCount(); checkDueRecurrings();
   } catch(e) {
     showToast('Fehler beim Laden: ' + e.message, 'error');
     renderTable(); renderStats(); renderRecurringList(); updateScanCount();
-  } finally {
-    showLoadingOverlay(false);
-  }
+  } finally { showLoadingOverlay(false); }
 }
 
 function showLoadingOverlay(on) {
@@ -900,54 +981,12 @@ function showLoadingOverlay(on) {
 function showTab(name) {
   document.querySelectorAll('[id^="tab-"]').forEach(t => t.classList.add('hidden'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.remove('hidden');
+  document.getElementById('tab-'+name).classList.remove('hidden');
   const map = {scan:'tabScan',manuell:'tabManuell',wiederkehrend:'tabWiederkehrend',ausgaben:'tabAusgaben',auswertung:'tabAuswertung',einstellungen:'tabEinstellungen'};
   if (map[name]) document.getElementById(map[name]).classList.add('active');
-  if (name === 'ausgaben') { if (settings.sheetsUrl) loadFromSheets(); else renderTable(); }
-  if (name === 'auswertung') renderStats();
-  if (name === 'wiederkehrend') { renderRecurringList(); checkDueRecurrings(); }
-}
-
-// ═══════════════════════════════════════
-// PAYMENT METHOD
-// ═══════════════════════════════════════
-function selectPayment(ctx, val) {
-  if (ctx === 'scan') scanPaymentMode = val;
-  else manualPaymentMode = val;
-  const pillsId = ctx === 'scan' ? 'scanPaymentPills' : 'manualPaymentPills';
-  document.querySelectorAll(`#${pillsId} .payment-pill`).forEach(p => {
-    p.className = 'payment-pill' + (p.dataset.val === val ? ` active-${val}` : '');
-  });
-}
-
-function pmBadge(pm) {
-  const map = { bar:'💵 Bar', debitkarte:'💳 Debitkarte', kreditkarte:'💎 Kreditkarte', ueberweisung:'🏦 Überweisung' };
-  const cls = { bar:'pm-bar', debitkarte:'pm-debitkarte', kreditkarte:'pm-kreditkarte', ueberweisung:'pm-ueberweisung' };
-  const label = map[pm] || pm || '—';
-  return `<span class="pm-badge ${cls[pm]||'pm-bar'}">${label}</span>`;
-}
-
-// ═══════════════════════════════════════
-// MANUAL TYPE
-// ═══════════════════════════════════════
-function setManualType(type) {
-  manualType = type;
-  document.getElementById('typeAusgabeBtn').className = 'type-btn' + (type==='ausgabe' ? ' active-ausgabe' : '');
-  document.getElementById('typeEinkommenBtn').className = 'type-btn' + (type==='einkommen' ? ' active-einkommen' : '');
-  document.getElementById('manualKategorieWrap').style.display = type === 'ausgabe' ? '' : 'none';
-  document.getElementById('manualEinkommenKatWrap').style.display = type === 'einkommen' ? '' : 'none';
-  document.getElementById('manualHaendlerLabel').textContent = type === 'ausgabe' ? 'Händler / Beschreibung' : 'Quelle / Arbeitgeber';
-  document.getElementById('manualSaveBtn').className = 'btn-main ' + (type === 'ausgabe' ? 'btn-green' : 'btn-blue');
-  document.getElementById('manualSaveBtn').textContent = type === 'ausgabe' ? '✓ Ausgabe speichern' : '✓ Einkommen speichern';
-}
-
-// ═══════════════════════════════════════
-// RECURRING TOGGLE
-// ═══════════════════════════════════════
-function toggleManualRecurring() {
-  manualRecurringOn = !manualRecurringOn;
-  document.getElementById('recurringSwitch').className = 'toggle-switch' + (manualRecurringOn ? ' on' : '');
-  document.getElementById('recurringOptions').classList.toggle('hidden', !manualRecurringOn);
+  if (name==='ausgaben') { if (settings.sheetsUrl) loadFromSheets(); else renderTable(); }
+  if (name==='auswertung') renderStats();
+  if (name==='wiederkehrend') { renderRecurringList(); checkDueRecurrings(); }
 }
 
 // ═══════════════════════════════════════
@@ -958,15 +997,12 @@ async function saveManualEntry() {
   const betrag = parseFloat(document.getElementById('manualBetrag').value);
   const datum = document.getElementById('manualDatum').value;
   const notiz = document.getElementById('manualNotiz').value;
-  const kategorie = manualType === 'ausgabe'
-    ? document.getElementById('manualKategorie').value
-    : document.getElementById('manualEinkommenKat').value;
-
+  const kategorie = manualType==='ausgabe' ? document.getElementById('manualKategorie').value : document.getElementById('manualEinkommenKat').value;
   if (!haendler || !betrag || !datum) { showToast('Bitte Pflichtfelder ausfüllen', 'error'); return; }
 
   const entry = {
-    id: Date.now(),
-    type: manualType,
+    id: Date.now(), type: manualType,
+    person: manualPerson, konto: manualKonto,
     haendler, betrag, datum, kategorie, notiz,
     zahlungsmittel: manualPaymentMode,
     recurring: manualRecurringOn,
@@ -976,22 +1012,22 @@ async function saveManualEntry() {
 
   if (manualRecurringOn) {
     const rec = {
-      id: 'r' + Date.now(),
-      type: manualType,
+      id: 'r'+Date.now(), type: manualType,
+      person: manualPerson, konto: manualKonto,
       haendler, betrag, kategorie, notiz,
       interval: document.getElementById('recurringInterval').value,
       nextDate: document.getElementById('recurringNextDate').value,
       active: true
     };
     recurrings.push(rec);
-    await sendToSheets({ action: 'saveRecurring', recurring: rec });
+    await sendToSheets({ action:'saveRecurring', recurring:rec });
   }
 
   entries.unshift(entry);
-  await sendToSheets({ action: 'saveEntry', entry });
+  await sendToSheets({ action:'saveEntry', entry });
   resetManualForm();
   renderTable(); renderStats(); updateScanCount();
-  showToast('✓ ' + (manualType === 'einkommen' ? 'Einkommen' : 'Ausgabe') + ' gespeichert!', 'success');
+  showToast('✓ '+(manualType==='einkommen'?'Einkommen':'Ausgabe')+' gespeichert!', 'success');
   checkBudget();
 }
 
@@ -1001,7 +1037,8 @@ function resetManualForm() {
   document.getElementById('manualDatum').value = today();
   document.getElementById('manualNotiz').value = '';
   if (manualRecurringOn) toggleManualRecurring();
-  selectPayment('manual', 'bar');
+  selectPayment('manual','bar');
+  renderPaymentPills('manual', manualPerson);
 }
 
 // ═══════════════════════════════════════
@@ -1009,29 +1046,22 @@ function resetManualForm() {
 // ═══════════════════════════════════════
 function renderRecurringList() {
   const wrap = document.getElementById('recurringListWrap');
-  if (!recurrings.length) {
-    wrap.innerHTML = '<div style="text-align:center;color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:3rem">Noch keine wiederkehrenden Zahlungen.<br>Im Tab "Manuell" bei "Wiederkehrend" aktivieren.</div>';
+  const filtered = activePerson==='alle' ? recurrings : recurrings.filter(r => r.person===activePerson || (activePerson==='haushalt'&&r.konto==='haushalt'));
+  if (!filtered.length) {
+    wrap.innerHTML = '<div style="text-align:center;color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:3rem">Noch keine wiederkehrenden Zahlungen.</div>';
     return;
   }
-  const curr = settings.currency || '€';
-  wrap.innerHTML = '<div class="recurring-list">' + recurrings.map(r => `
+  const curr = settings.currency||'€';
+  wrap.innerHTML = '<div class="recurring-list">'+filtered.map(r => `
     <div class="recurring-item">
-      <div style="font-size:1.2rem">${r.type === 'einkommen' ? '📥' : '📤'}</div>
+      <div style="font-size:1.1rem">${r.type==='einkommen'?'📥':'📤'}</div>
       <div style="flex:1">
-        <div class="recurring-item-name">${r.haendler}</div>
-        <div class="recurring-item-meta">${r.interval} · nächste Fälligkeit: ${r.nextDate || '—'} · <span class="tag tag-${(r.kategorie||'sonstiges').toLowerCase()}">${r.kategorie}</span></div>
+        <div class="recurring-item-name">${r.haendler} ${personBadge(r.person)} ${kontoBadge(r.konto)}</div>
+        <div class="recurring-item-meta">${r.interval} · nächste Fälligkeit: ${r.nextDate||'—'}</div>
       </div>
-      <div class="recurring-item-amount ${r.type === 'einkommen' ? 'in' : 'out'}">${r.type === 'einkommen' ? '+' : '-'}${curr} ${(r.betrag||0).toFixed(2)}</div>
+      <div class="recurring-item-amount ${r.type==='einkommen'?'in':'out'}">${r.type==='einkommen'?'+':'-'}${curr} ${(r.betrag||0).toFixed(2)}</div>
       <button class="delete-btn" onclick="deleteRecurring('${r.id}')">✕</button>
-    </div>
-  `).join('') + '</div>';
-}
-
-async function deleteRecurring(id) {
-  if (!confirm('Wiederkehrende Zahlung löschen?')) return;
-  recurrings = recurrings.filter(r => r.id !== id);
-  await sendToSheets({ action: 'deleteRecurring', id });
-  renderRecurringList();
+    </div>`).join('')+'</div>';
 }
 
 function checkDueRecurrings() {
@@ -1040,40 +1070,40 @@ function checkDueRecurrings() {
   const alert = document.getElementById('recurringDueAlert');
   if (due.length) {
     alert.classList.remove('hidden');
-    alert.innerHTML = `⚡ <strong>${due.length} fällige Zahlung${due.length > 1 ? 'en' : ''}</strong>: ${due.map(r => r.haendler).join(', ')} — klicke "Fällige eintragen" um sie zu verbuchen.`;
-  } else {
-    alert.classList.add('hidden');
-  }
+    alert.innerHTML = `⚡ <strong>${due.length} fällige Zahlung${due.length>1?'en':''}</strong>: ${due.map(r=>r.haendler).join(', ')} — klicke "Fällige eintragen"`;
+  } else { alert.classList.add('hidden'); }
+}
+
+async function deleteRecurring(id) {
+  if (!confirm('Löschen?')) return;
+  recurrings = recurrings.filter(r => r.id !== id);
+  await sendToSheets({ action:'deleteRecurring', id });
+  renderRecurringList();
 }
 
 async function applyDueRecurrings() {
   const todayStr = today();
   const due = recurrings.filter(r => r.active && r.nextDate && r.nextDate <= todayStr);
-  if (!due.length) { showToast('Keine fälligen Zahlungen', ''); return; }
+  if (!due.length) { showToast('Keine fälligen Zahlungen',''); return; }
   for (const r of due) {
     const entry = {
-      id: Date.now() + Math.random(),
-      type: r.type,
-      haendler: r.haendler,
-      betrag: r.betrag,
-      datum: todayStr,
-      kategorie: r.kategorie,
-      notiz: (r.notiz ? r.notiz + ' ' : '') + '(automatisch)',
-      recurring: true,
-      timestamp: new Date().toISOString()
+      id: Date.now()+Math.random(), type: r.type,
+      person: r.person, konto: r.konto,
+      haendler: r.haendler, betrag: r.betrag, datum: todayStr,
+      kategorie: r.kategorie, notiz:(r.notiz?r.notiz+' ':'')+'(automatisch)',
+      recurring:true, timestamp:new Date().toISOString()
     };
     entries.unshift(entry);
-    await sendToSheets({ action: 'saveEntry', entry });
+    await sendToSheets({ action:'saveEntry', entry });
     const next = new Date(r.nextDate);
-    if (r.interval === 'wöchentlich') next.setDate(next.getDate() + 7);
-    else if (r.interval === 'monatlich') next.setMonth(next.getMonth() + 1);
-    else if (r.interval === 'quartalsweise') next.setMonth(next.getMonth() + 3);
-    else if (r.interval === 'jährlich') next.setFullYear(next.getFullYear() + 1);
+    if (r.interval==='wöchentlich') next.setDate(next.getDate()+7);
+    else if (r.interval==='monatlich') next.setMonth(next.getMonth()+1);
+    else if (r.interval==='quartalsweise') next.setMonth(next.getMonth()+3);
+    else if (r.interval==='jährlich') next.setFullYear(next.getFullYear()+1);
     r.nextDate = next.toISOString().split('T')[0];
-    await sendToSheets({ action: 'updateRecurring', recurring: r });
+    await sendToSheets({ action:'updateRecurring', recurring:r });
   }
-  renderTable(); renderStats(); renderRecurringList();
-  updateScanCount(); checkDueRecurrings();
+  renderTable(); renderStats(); renderRecurringList(); updateScanCount(); checkDueRecurrings();
   showToast(`✓ ${due.length} Zahlung(en) eingetragen`, 'success');
 }
 
@@ -1083,10 +1113,9 @@ async function applyDueRecurrings() {
 async function handleFile(file) {
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = async (e) => {
-    const dataUrl = e.target.result;
-    currentImageData = dataUrl.split(',')[1];
-    document.getElementById('previewImg').src = dataUrl;
+  reader.onload = async e => {
+    currentImageData = e.target.result.split(',')[1];
+    document.getElementById('previewImg').src = e.target.result;
     document.getElementById('scanResult').style.display = 'grid';
     await analyzeReceipt();
   };
@@ -1095,52 +1124,47 @@ async function handleFile(file) {
 
 async function analyzeReceipt() {
   const apiKey = settings.apiKey;
-  if (!apiKey) { showToast('Bitte zuerst API-Key in Einstellungen eingeben', 'error'); fillManualDefaults(); return; }
+  if (!apiKey) { showToast('Bitte API-Key in Einstellungen eingeben','error'); document.getElementById('fieldDatum').value=today(); return; }
   const overlay = document.getElementById('analyzingOverlay');
   overlay.classList.remove('hidden');
-  const stepEl = document.getElementById('analyzingStep');
-  stepEl.textContent = 'Sende Bild an Claude AI…';
+  document.getElementById('analyzingStep').textContent = 'Sende Bild an Claude AI…';
   try {
-    stepEl.textContent = 'Extrahiere Rechnungsdaten…';
     const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514", max_tokens: 500,
-        messages: [{ role: "user", content: [
-          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: currentImageData } },
-          { type: "text", text: `Analysiere diese Rechnung. Antworte NUR mit JSON ohne Backticks:\n{"haendler":"Name","betrag":12.99,"datum":"YYYY-MM-DD","kategorie":"Lebensmittel|Restaurant|Transport|Wohnen|Gesundheit|Freizeit|Technik|Sonstiges"}\nFehlendes Datum: "${today()}". Betrag ohne Währungssymbol.` }
-        ]}]
-      })
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:500,
+        messages:[{role:"user",content:[
+          {type:"image",source:{type:"base64",media_type:"image/jpeg",data:currentImageData}},
+          {type:"text",text:`Analysiere diese Rechnung. Antworte NUR mit JSON ohne Backticks:\n{"haendler":"Name","betrag":12.99,"datum":"YYYY-MM-DD","kategorie":"Lebensmittel|Restaurant|Transport|Wohnen|Gesundheit|Freizeit|Technik|Sonstiges"}\nFehlendes Datum: "${today()}".`}
+        ]}]})
     });
     const data = await response.json();
     if (data.error) throw new Error(data.error.message);
-    const parsed = JSON.parse(data.content[0].text.replace(/```json|```/g, '').trim());
-    document.getElementById('fieldHaendler').value = parsed.haendler || '';
-    document.getElementById('fieldBetrag').value = parsed.betrag || '';
-    document.getElementById('fieldDatum').value = parsed.datum || today();
+    const parsed = JSON.parse(data.content[0].text.replace(/```json|```/g,'').trim());
+    document.getElementById('fieldHaendler').value = parsed.haendler||'';
+    document.getElementById('fieldBetrag').value = parsed.betrag||'';
+    document.getElementById('fieldDatum').value = parsed.datum||today();
     if (parsed.kategorie) document.getElementById('fieldKategorie').value = parsed.kategorie;
     updateDisplayAmount();
-    showToast('✓ Daten erfolgreich erkannt', 'success');
+    showToast('✓ Daten erkannt','success');
   } catch(err) {
-    showToast('Analyse fehlgeschlagen: ' + err.message, 'error');
-    fillManualDefaults();
+    showToast('Analyse fehlgeschlagen: '+err.message,'error');
+    document.getElementById('fieldDatum').value = today();
   } finally { overlay.classList.add('hidden'); }
 }
 
-function fillManualDefaults() { document.getElementById('fieldDatum').value = today(); }
 function updateDisplayAmount() {
   const val = parseFloat(document.getElementById('fieldBetrag').value);
-  const curr = settings.currency || '€';
+  const curr = settings.currency||'€';
   document.getElementById('displayAmount').textContent = val ? `${curr} ${val.toFixed(2)}` : '—';
 }
 
 async function saveEntry() {
   const entry = {
-    id: Date.now(),
-    type: 'ausgabe',
-    haendler: document.getElementById('fieldHaendler').value || 'Unbekannt',
-    betrag: parseFloat(document.getElementById('fieldBetrag').value) || 0,
+    id: Date.now(), type:'ausgabe',
+    person: scanPerson, konto: scanKonto,
+    haendler: document.getElementById('fieldHaendler').value||'Unbekannt',
+    betrag: parseFloat(document.getElementById('fieldBetrag').value)||0,
     datum: document.getElementById('fieldDatum').value,
     kategorie: document.getElementById('fieldKategorie').value,
     notiz: document.getElementById('fieldNotiz').value,
@@ -1148,103 +1172,107 @@ async function saveEntry() {
     timestamp: new Date().toISOString()
   };
   entries.unshift(entry);
-  await sendToSheets({ action: 'saveEntry', entry });
+  await sendToSheets({ action:'saveEntry', entry });
   resetScan();
-  renderTable(); renderStats(); updateScanCount();
-  checkBudget();
+  renderTable(); renderStats(); updateScanCount(); checkBudget();
 }
 
 function resetScan() {
   document.getElementById('scanResult').style.display = 'none';
   document.getElementById('fileInput').value = '';
-  ['fieldHaendler','fieldBetrag','fieldNotiz'].forEach(id => document.getElementById(id).value = '');
+  ['fieldHaendler','fieldBetrag','fieldNotiz'].forEach(id => document.getElementById(id).value='');
   document.getElementById('displayAmount').textContent = '—';
   currentImageData = null;
-  selectPayment('scan', 'bar');
+  selectPayment('scan','bar');
+  renderPaymentPills('scan', scanPerson);
 }
 
 // ═══════════════════════════════════════
 // SHEETS SCHREIBEN
 // ═══════════════════════════════════════
 async function sendToSheets(payload) {
-  const sheetsUrl = settings.sheetsUrl;
-  if (!sheetsUrl) return;
+  if (!settings.sheetsUrl) return;
   try {
-    await fetch(sheetsUrl, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+    await fetch(settings.sheetsUrl, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
     });
-  } catch(e) {
-    showToast('Sheets-Übertragung fehlgeschlagen: ' + e.message, 'error');
-  }
+  } catch(e) { showToast('Sheets-Fehler: '+e.message,'error'); }
 }
 
 function checkBudget() {
   const budget = parseFloat(settings.budget);
   if (!budget) return;
   const now = new Date();
-  const monthTotal = entries
-    .filter(e => e.type !== 'einkommen' && (() => { const d = new Date(e.datum); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); })())
-    .reduce((s, e) => s + (e.betrag||0), 0);
-  if (monthTotal > budget * 0.9)
-    showToast(`⚠ Budget-Warnung: ${settings.currency||'€'} ${monthTotal.toFixed(0)} von ${budget} verbraucht`, 'error');
+  const total = entries
+    .filter(e => e.type!=='einkommen' && (() => { const d=new Date(e.datum); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); })())
+    .reduce((s,e) => s+(e.betrag||0), 0);
+  if (total > budget*0.9) showToast(`⚠ Budget-Warnung: ${settings.currency||'€'} ${total.toFixed(0)} von ${budget}`, 'error');
 }
 
 // ═══════════════════════════════════════
 // TABLE
 // ═══════════════════════════════════════
+function filteredEntries() {
+  let f = entries;
+  if (activePerson !== 'alle') f = f.filter(e => e.person === activePerson || (activePerson==='haushalt' && e.konto==='haushalt'));
+  if (activeMonth !== 'all') f = f.filter(e => e.datum?.startsWith(activeMonth));
+  if (activeFilter !== 'all') f = f.filter(e => (e.type||'ausgabe') === activeFilter);
+  return f;
+}
+
 function renderTable() {
   const allMonths = [...new Set(entries.map(e => e.datum?.substring(0,7)))].filter(Boolean).sort().reverse();
-  const filterDiv = document.getElementById('monthFilter');
-  filterDiv.innerHTML = `<button class="month-btn ${activeMonth==='all'?'active':''}" onclick="setMonth('all')">Alle</button>` +
+  document.getElementById('monthFilter').innerHTML =
+    `<button class="month-btn ${activeMonth==='all'?'active':''}" onclick="setMonth('all')">Alle</button>` +
     allMonths.map(m => `<button class="month-btn ${activeMonth===m?'active':''}" onclick="setMonth('${m}')">${formatMonth(m)}</button>`).join('');
 
-  let filtered = activeMonth === 'all' ? entries : entries.filter(e => e.datum?.startsWith(activeMonth));
-  if (activeFilter !== 'all') filtered = filtered.filter(e => (e.type||'ausgabe') === activeFilter);
-
-  const curr = settings.currency || '€';
+  const filtered = filteredEntries();
+  const curr = settings.currency||'€';
   const tbody = document.getElementById('ausgabenTable');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:2rem">Keine Einträge</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:2rem">Keine Einträge</td></tr>';
     return;
   }
   tbody.innerHTML = filtered.map(e => {
-    const isIncome = e.type === 'einkommen';
-    const rowClass = isIncome ? 'row-income' : (e.recurring ? 'row-recurring' : '');
-    const icon = isIncome ? '📥' : (e.recurring ? '🔄' : '📤');
-    const amtClass = isIncome ? 'td-amount-in' : 'td-amount-out';
-    const amtSign = isIncome ? '+' : '-';
+    const isIncome = e.type==='einkommen';
+    const rowClass = isIncome?'row-income':(e.recurring?'row-recurring':'');
+    const icon = isIncome?'📥':(e.recurring?'🔄':'📤');
+    const amtClass = isIncome?'td-amount-in':'td-amount-out';
+    const amtSign = isIncome?'+':'-';
     return `<tr class="${rowClass}">
       <td>${icon}</td>
-      <td>${e.datum || '—'}</td>
+      <td>${personBadge(e.person)}</td>
+      <td>${kontoBadge(e.konto)}</td>
+      <td>${e.datum||'—'}</td>
       <td><strong>${e.haendler}</strong></td>
-      <td><span class="tag tag-${(e.kategorie||'sonstiges').toLowerCase().replace(' ','-')}">${e.kategorie}</span></td>
-      <td>${!isIncome ? pmBadge(e.zahlungsmittel) : '—'}</td>
-      <td style="color:#999">${e.notiz || ''}</td>
+      <td><span class="tag tag-${(e.kategorie||'sonstiges').toLowerCase().replace(/ /g,'-')}">${e.kategorie}</span></td>
+      <td>${!isIncome?pmBadge(e.zahlungsmittel):'—'}</td>
+      <td style="color:#999">${e.notiz||''}</td>
       <td class="${amtClass}">${amtSign}${curr} ${(e.betrag||0).toFixed(2)}</td>
       <td><button class="delete-btn" onclick="deleteEntry(${e.id})">✕</button></td>
     </tr>`;
   }).join('');
 }
 
-function setMonth(m) { activeMonth = m; renderTable(); }
+function setMonth(m) { activeMonth=m; renderTable(); }
 function setFilter(f) {
-  activeFilter = f;
-  ['ftAll','ftAusgabe','ftEinkommen'].forEach(id => { document.getElementById(id).className = 'filter-tab'; });
-  const map = {all:'ftAll',ausgabe:'ftAusgabe',einkommen:'ftEinkommen'};
-  if (map[f]) document.getElementById(map[f]).className = 'filter-tab active-' + f;
+  activeFilter=f;
+  ['ftAll','ftAusgabe','ftEinkommen'].forEach(id => document.getElementById(id).className='filter-tab');
+  const map={all:'ftAll',ausgabe:'ftAusgabe',einkommen:'ftEinkommen'};
+  if(map[f]) document.getElementById(map[f]).className='filter-tab active-'+f;
   renderTable();
 }
 function formatMonth(m) {
-  if (!m) return '';
-  const [y,mo] = m.split('-');
-  return ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][parseInt(mo)-1] + ' ' + y;
+  if(!m) return '';
+  const [y,mo]=m.split('-');
+  return ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][parseInt(mo)-1]+' '+y;
 }
 async function deleteEntry(id) {
-  if (!confirm('Eintrag löschen?')) return;
-  entries = entries.filter(e => e.id !== id);
-  await sendToSheets({ action: 'deleteEntry', id });
+  if(!confirm('Eintrag löschen?')) return;
+  entries=entries.filter(e=>e.id!==id);
+  await sendToSheets({action:'deleteEntry',id});
   renderTable(); updateScanCount();
 }
 
@@ -1254,129 +1282,148 @@ async function deleteEntry(id) {
 function renderStats() {
   const now = new Date();
   const thisMonth = entries.filter(e => {
-    const d = new Date(e.datum);
-    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    const d=new Date(e.datum);
+    return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
   });
-  const expenses = thisMonth.filter(e => (e.type||'ausgabe') !== 'einkommen');
-  const incomes = thisMonth.filter(e => e.type === 'einkommen');
-  const totalExpense = expenses.reduce((s,e) => s + (e.betrag||0), 0);
-  const totalIncome = incomes.reduce((s,e) => s + (e.betrag||0), 0);
+  const scope = activePerson==='alle' ? thisMonth : thisMonth.filter(e => e.person===activePerson||(activePerson==='haushalt'&&e.konto==='haushalt'));
+  const expenses = scope.filter(e=>(e.type||'ausgabe')!=='einkommen');
+  const incomes = scope.filter(e=>e.type==='einkommen');
+  const totalExpense = expenses.reduce((s,e)=>s+(e.betrag||0),0);
+  const totalIncome = incomes.reduce((s,e)=>s+(e.betrag||0),0);
   const netto = totalIncome - totalExpense;
-  const curr = settings.currency || '€';
+  const curr = settings.currency||'€';
 
-  const monthlyRecurring = recurrings.filter(r => r.active);
-  const recTotal = monthlyRecurring.reduce((s,r) => {
-    const m = {monatlich:1,wöchentlich:4.33,quartalsweise:1/3,jährlich:1/12};
-    return s + (r.betrag||0) * (m[r.interval]||1);
-  }, 0);
+  const recTotal = recurrings.filter(r=>r.active).reduce((s,r)=>{
+    const m={monatlich:1,wöchentlich:4.33,quartalsweise:1/3,jährlich:1/12};
+    return s+(r.betrag||0)*(m[r.interval]||1);
+  },0);
 
-  document.getElementById('statTotal').textContent = `${curr} ${totalExpense.toFixed(0)}`;
-  document.getElementById('statCount').textContent = `${expenses.length} Belege`;
-  document.getElementById('statIncome').textContent = `${curr} ${totalIncome.toFixed(0)}`;
-  document.getElementById('statIncomeCount').textContent = `${incomes.length} Einnahmen`;
-  const nettoEl = document.getElementById('statNetto');
-  nettoEl.textContent = `${netto >= 0 ? '+' : ''}${curr} ${netto.toFixed(0)}`;
-  nettoEl.className = 'stat-value ' + (netto >= 0 ? 'positive' : 'negative');
-  document.getElementById('statMonth').textContent = formatMonth(`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`);
-  document.getElementById('statRecurring').textContent = `${curr} ${recTotal.toFixed(0)}`;
-  document.getElementById('statRecurringCount').textContent = `${monthlyRecurring.length} aktiv`;
+  document.getElementById('statTotal').textContent=`${curr} ${totalExpense.toFixed(0)}`;
+  document.getElementById('statCount').textContent=`${expenses.length} Belege`;
+  document.getElementById('statIncome').textContent=`${curr} ${totalIncome.toFixed(0)}`;
+  document.getElementById('statIncomeCount').textContent=`${incomes.length} Einnahmen`;
+  const nettoEl=document.getElementById('statNetto');
+  nettoEl.textContent=`${netto>=0?'+':''}${curr} ${netto.toFixed(0)}`;
+  nettoEl.className='stat-value '+(netto>=0?'positive':'negative');
+  document.getElementById('statMonth').textContent=formatMonth(`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`);
+  document.getElementById('statRecurring').textContent=`${curr} ${recTotal.toFixed(0)}`;
+  document.getElementById('statRecurringCount').textContent=`${recurrings.filter(r=>r.active).length} aktiv`;
 
-  const total = totalExpense + totalIncome;
-  const pct = total > 0 ? (totalExpense / total * 100) : 0;
-  document.getElementById('balanceFill').style.width = pct + '%';
-  document.getElementById('balanceFill').style.background = netto >= 0 ? 'var(--green)' : 'var(--accent)';
-  const balVal = document.getElementById('balanceValue');
-  balVal.textContent = `${netto >= 0 ? '+' : ''}${curr} ${netto.toFixed(2)}`;
-  balVal.style.color = netto >= 0 ? 'var(--green)' : 'var(--accent)';
+  const total=totalExpense+totalIncome;
+  const pct=total>0?(totalExpense/total*100):0;
+  document.getElementById('balanceFill').style.width=pct+'%';
+  document.getElementById('balanceFill').style.background=netto>=0?'var(--green)':'var(--accent)';
+  const bv=document.getElementById('balanceValue');
+  bv.textContent=`${netto>=0?'+':''}${curr} ${netto.toFixed(2)}`;
+  bv.style.color=netto>=0?'var(--green)':'var(--accent)';
 
-  const cats = {};
-  expenses.forEach(e => { cats[e.kategorie] = (cats[e.kategorie]||0) + (e.betrag||0); });
-  const maxCat = Math.max(...Object.values(cats), 1);
-  const catColors = { 'Lebensmittel':'#2d6a4f','Restaurant':'#9a6600','Transport':'#b8860b','Wohnen':'#6a3a8c','Gesundheit':'#1a6a7a','Freizeit':'#c4451a','Technik':'#2a3a9a','Sonstiges':'#888' };
-  document.getElementById('catBars').innerHTML = Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,amt]) => `
+  // Category bars
+  const cats={};
+  expenses.forEach(e=>{cats[e.kategorie]=(cats[e.kategorie]||0)+(e.betrag||0);});
+  const maxCat=Math.max(...Object.values(cats),1);
+  const catColors={'Lebensmittel':'#2d6a4f','Restaurant':'#9a6600','Transport':'#b8860b','Wohnen':'#6a3a8c','Gesundheit':'#1a6a7a','Freizeit':'#c4451a','Technik':'#2a3a9a','Sonstiges':'#888'};
+  document.getElementById('catBars').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,amt])=>`
     <div class="cat-bar-row">
       <div class="cat-bar-label">${cat}</div>
       <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${(amt/maxCat*100).toFixed(0)}%;background:${catColors[cat]||'#888'}"></div></div>
       <div class="cat-bar-amount">${curr} ${amt.toFixed(0)}</div>
-    </div>`).join('') || '<div style="color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:1rem 0">Keine Ausgaben diesen Monat</div>';
+    </div>`).join('')||'<div style="color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:1rem 0">Keine Ausgaben</div>';
 
-  const incCats = {};
-  incomes.forEach(e => { incCats[e.kategorie] = (incCats[e.kategorie]||0) + (e.betrag||0); });
-  const maxInc = Math.max(...Object.values(incCats), 1);
-  const incColors = { 'Einkommen':'#2d6a4f','Nebenverdienst':'#b8860b','Mieteinnahmen':'#2a3a9a','Kapital':'#1a6a7a','Sonstige Einnahmen':'#888' };
-  document.getElementById('incomeBars').innerHTML = Object.entries(incCats).sort((a,b)=>b[1]-a[1]).map(([cat,amt]) => `
+  // Person bars
+  const persons={};
+  expenses.forEach(e=>{const p=e.person||'unbekannt';persons[p]=(persons[p]||0)+(e.betrag||0);});
+  const maxP=Math.max(...Object.values(persons),1);
+  const personColors={patrick:'var(--patrick)',nina:'var(--nina)',haushalt:'var(--haushalt)'};
+  const personLabels={patrick:'👤 Patrick',nina:'👤 Nina',haushalt:'🏠 Haushalt'};
+  document.getElementById('personBars').innerHTML=Object.entries(persons).sort((a,b)=>b[1]-a[1]).map(([p,amt])=>`
     <div class="cat-bar-row">
-      <div class="cat-bar-label">${cat}</div>
-      <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${(amt/maxInc*100).toFixed(0)}%;background:${incColors[cat]||'#2d6a4f'}"></div></div>
+      <div class="cat-bar-label">${personLabels[p]||p}</div>
+      <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${(amt/maxP*100).toFixed(0)}%;background:${personColors[p]||'#888'}"></div></div>
       <div class="cat-bar-amount">${curr} ${amt.toFixed(0)}</div>
-    </div>`).join('') || '<div style="color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:1rem 0">Keine Einnahmen diesen Monat</div>';
+    </div>`).join('')||'<div style="color:#ccc;font-family:\'DM Mono\',monospace;font-size:0.78rem;padding:1rem 0">Keine Ausgaben</div>';
+
+  // Kontenübersicht
+  const kontenDef = [
+    {id:'giro-patrick',    label:'🏦 Patrick — Girokonto',   cls:'kc-giro-patrick'},
+    {id:'kk-amazon',       label:'🛒 Patrick — Amazon KK',   cls:'kc-kk-amazon'},
+    {id:'kk-cardcomplete', label:'💎 Patrick — CardComplete', cls:'kc-kk-cardcomplete'},
+    {id:'giro-nina',       label:'🏦 Nina — Girokonto',       cls:'kc-giro-nina'},
+    {id:'sparkonto',       label:'💰 Nina — Sparkonto',       cls:'kc-sparkonto'},
+    {id:'haushalt',        label:'🏠 Gemeinsames Girokonto',  cls:'kc-haushalt'}
+  ];
+  const kontenStats={};
+  thisMonth.forEach(e=>{
+    const k=e.konto||'giro-patrick';
+    if(!kontenStats[k]) kontenStats[k]={exp:0,inc:0};
+    if(e.type==='einkommen') kontenStats[k].inc+=(e.betrag||0);
+    else kontenStats[k].exp+=(e.betrag||0);
+  });
+  document.getElementById('kontenGrid').innerHTML=kontenDef.map(k=>{
+    const s=kontenStats[k.id]||{exp:0,inc:0};
+    const net=s.inc-s.exp;
+    return `<div class="konto-card ${k.cls}">
+      <div class="konto-card-label">${k.label}</div>
+      <div class="konto-card-value" style="color:${net>=0?'var(--green)':'var(--accent)'}">${net>=0?'+':''}${curr} ${net.toFixed(0)}</div>
+      <div class="konto-card-sub">Ausgaben: ${curr} ${s.exp.toFixed(0)} · Einnahmen: ${curr} ${s.inc.toFixed(0)}</div>
+    </div>`;
+  }).join('');
 }
 
 // ═══════════════════════════════════════
 // SETTINGS
 // ═══════════════════════════════════════
 function saveSettings() {
-  settings = {
-    apiKey: document.getElementById('apiKey').value,
-    sheetsUrl: document.getElementById('sheetsUrl').value,
-    currency: document.getElementById('currency').value,
-    budget: document.getElementById('budget').value
+  settings={
+    apiKey:document.getElementById('apiKey').value,
+    sheetsUrl:document.getElementById('sheetsUrl').value,
+    currency:document.getElementById('currency').value,
+    budget:document.getElementById('budget').value
   };
-  localStorage.setItem('meinbuch_settings', JSON.stringify(settings));
+  localStorage.setItem('meinbuch_settings',JSON.stringify(settings));
   updateConnectionStatus();
 }
 function updateConnectionStatus() {
-  const dot = document.getElementById('statusDot');
-  const label = document.getElementById('statusLabel');
-  if (settings.sheetsUrl && settings.apiKey) { dot.className = 'status-dot green'; label.textContent = 'Verbunden'; }
-  else if (settings.apiKey) { dot.className = 'status-dot'; dot.style.background = '#f0a030'; label.textContent = 'Nur Claude'; }
-  else { dot.className = 'status-dot red'; label.textContent = 'Nicht verbunden'; }
+  const dot=document.getElementById('statusDot');
+  const label=document.getElementById('statusLabel');
+  if(settings.sheetsUrl&&settings.apiKey){dot.className='status-dot green';label.textContent='Verbunden';}
+  else if(settings.apiKey){dot.className='status-dot';dot.style.background='#f0a030';label.textContent='Nur Claude';}
+  else{dot.className='status-dot red';label.textContent='Nicht verbunden';}
 }
 async function testSheets() {
-  const url = document.getElementById('sheetsUrl').value;
-  if (!url) { showToast('Bitte Web-App URL eingeben', 'error'); return; }
+  const url=document.getElementById('sheetsUrl').value;
+  if(!url){showToast('Bitte URL eingeben','error');return;}
   try {
-    const res = await fetch(url + '?action=getAll');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    showToast(`✓ Verbunden! ${(data.entries||[]).length} Einträge gefunden.`, 'success');
-    saveSettings();
-    loadFromSheets();
-  } catch(e) { showToast('Fehler: ' + e.message, 'error'); }
+    const res=await fetch(url+'?action=getAll');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    showToast(`✓ Verbunden! ${(data.entries||[]).length} Einträge gefunden.`,'success');
+    saveSettings(); loadFromSheets();
+  } catch(e){showToast('Fehler: '+e.message,'error');}
 }
-function showScript() { document.getElementById('scriptCode').classList.toggle('hidden'); }
-function copyScript() {
-  navigator.clipboard.writeText(document.getElementById('scriptPre').textContent)
-    .then(() => showToast('✓ Script kopiert!', 'success'));
-}
+function showScript(){document.getElementById('scriptCode').classList.toggle('hidden');}
+function copyScript(){navigator.clipboard.writeText(document.getElementById('scriptPre').textContent).then(()=>showToast('✓ Kopiert!','success'));}
 
 // ═══════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════
-function updateScanCount() {
-  document.getElementById('scanCount').textContent = `${entries.length} Einträge gespeichert`;
-}
+function updateScanCount(){document.getElementById('scanCount').textContent=`${entries.length} Einträge`;}
 function exportCSV() {
-  const curr = settings.currency || '€';
-  const rows = [['Art','Datum','Beschreibung','Kategorie','Zahlungsmittel','Betrag','Währung','Notiz','Wiederkehrend']];
-  entries.forEach(e => rows.push([
-    e.type||'ausgabe', e.datum, e.haendler, e.kategorie,
-    e.type !== 'einkommen' ? (e.zahlungsmittel||'bar') : '—',
-    e.betrag, curr, e.notiz||'', e.recurring ? (e.recurringInterval||'ja') : ''
-  ]));
-  const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
-  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'buchhaltung.csv'; a.click();
+  const curr=settings.currency||'€';
+  const rows=[['Art','Person','Konto','Datum','Beschreibung','Kategorie','Zahlungsmittel','Betrag','Währung','Notiz','Wiederkehrend']];
+  entries.forEach(e=>rows.push([e.type||'ausgabe',e.person||'',e.konto||'',e.datum,e.haendler,e.kategorie,e.type!=='einkommen'?(e.zahlungsmittel||'bar'):'—',e.betrag,curr,e.notiz||'',e.recurring?(e.recurringInterval||'ja'):'']));
+  const csv=rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='buchhaltung.csv';a.click();
 }
 let toastTimer;
-function showToast(msg, type='') {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.className = 'toast show ' + type;
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show '+type;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.className = 'toast', 3500);
+  toastTimer=setTimeout(()=>t.className='toast',3500);
 }
 
-
+init();
 </script>
 </body>
 </html>
